@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "mode": "full",
+  "run_id": "",
+  "environment": "",
+  "brief": {"content": "", "task": "", "edge": ""},
+  "question": "",
+  "reject_if": "",
+  "directions": [
+    {"id": "", "difference": "", "prototype": null}
+  ],
+  "decision": {
+    "via": "", "asked": false, "response": null, "signal": "", "recommended": "", "reason": "", "selected": ""
+  },
+  "trial": {"changed": "", "conclusion": ""},
+  "handoff": {
+    "order": "", "states": "", "responsive": "", "preserve": "", "flexible": "", "acceptance": "", "open": []
+  },
+  "checks": [
+    {
+      "stage": "prototype", "direction": "", "state": "", "viewport": [],
+      "visual": {"status": "", "outcome": ""},
+      "behavior": {"action": "", "method": "", "outcome": "", "detail": ""}
+    },
+    {
+      "stage": "implementation", "direction": "", "state": "", "viewport": [],
+      "visual": {"status": "", "outcome": ""},
+      "behavior": {"action": "", "method": "", "outcome": "", "detail": ""}
+    }
+  ],
+  "review": {"context": "", "note": ""}
+}

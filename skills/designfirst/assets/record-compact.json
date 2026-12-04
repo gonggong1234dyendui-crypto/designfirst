@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "mode": "compact",
+  "run_id": "",
+  "environment": "",
+  "reproduction": "",
+  "change": "",
+  "checks": [
+    {
+      "stage": "implementation", "state": "", "viewport": [],
+      "visual": {"status": "", "outcome": ""},
+      "behavior": {"action": "", "method": "", "outcome": "", "detail": ""}
+    }
+  ],
+  "review": {"context": "", "note": ""}
+}
