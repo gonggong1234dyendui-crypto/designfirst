@@ -1,0 +1,15 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f8f7; color: #1b292e; font: 1rem/1.5 system-ui, sans-serif; }
+header { padding: 1rem max(1.25rem, calc((100vw - 50rem) / 2)); color: white; background: #263c46; font-weight: 650 }
+header span { display: block; font-size: .8rem; font-weight: 400 }
+main { max-width: 52.5rem; margin: 2.5rem auto; padding: 0 1.25rem }
+h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1 }
+work-order { display: block; background: white; padding: 1.25rem; border: 1px solid #bfcacd }
+dl { margin: 0 }
+dt { font-size: .875rem }
+dd { margin: .2rem 0 1.2rem; font-weight: 650 }
+.actions { display: flex; gap: .75rem; border-top: 1px solid #d4dde0; padding-top: 1rem }
+button { border: 1px solid #344c55; background: #fff; color: #263c46; border-radius: .25rem; padding: .65rem .85rem; font: inherit; line-height: 1.35; white-space: nowrap; cursor: pointer }
+button[type=submit] { background: #263c46; color: white }
+button:focus-visible { outline: 3px solid #a14415; outline-offset: 2px }
+[role=status] { min-height: 1.5em; margin: .9rem 0 0 }

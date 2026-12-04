@@ -1,0 +1,2 @@
+work-order .actions { flex-wrap: wrap }
+work-order .actions button { max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere }
