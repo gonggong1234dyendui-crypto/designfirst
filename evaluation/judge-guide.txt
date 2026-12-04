@@ -1,0 +1,13 @@
+请按自己编号文件夹中 tasks.json 的顺序工作。每件作品先独立评分，最后再打开 structures.csv 做成对比较。不要讨论作者或生成过程。若认出来源，记录原因并退出该件评分。
+
+任务卡的 views 列出可查阅的实拍图，位于 views/作品编号/。先观察任务内容与读序，然后让操作员在只显示作品编号的干净设备上打开对应页面。请自己完成任务卡的 endpoint，记录实际动作、读到的值、边界与结果。手机行需注明真机或模拟环境；320 宽回流图是手机行的辅助材料。若需要键盘，用真实 Tab、Enter、返回等动作检查焦点及恢复。
+
+在 scores.csv 原行填写。finish＝视觉完成度（对齐、可读、状态完整）；fit＝产品贴合度（内容与任务是否得到适合的呈现）；hierarchy＝信息层级（能否定位、比较和找到下一步）；interaction＝交互体验（亲自操作、反馈、恢复、焦点）。每项 1 至 5 分：1 明显妨碍任务，3 可完成但仍有具体障碍，5 在该项所有指定状态下均清楚有效，2 和 4 表示中间程度。未体验的项留空，在 missing_reason 填原因。不要猜分。
+
+单独回答 human_impression：“凭整体印象，这个界面有多像是由有经验的人类前端设计者主导完成的？”1 很不像到 5 很像，或填 unsure。confidence 填 1（很低）到 5（很高）。此题不进入上述四项平均。请按整体印象作答。
+
+task_outcome 填 complete / incomplete / unknown。access_barrier 填 blocking / none_observed / unknown。visual_evidence 写查看的画面和具体观察；interaction_evidence 写亲手做的动作及结果；access_evidence 写键盘或语义检查方式、状态及观察。没有相应证据的项留空。查看截图不能给交互评分。unknown、空白或未参与请在 missing_reason 说明。不可打开的作品照原编号保留，所有分数留空，填写原因。没有观察到阻断仅适用于这条路径。
+
+全部单件评分完成后，按 structures.csv 的顺序对照两件作品。观察内容分组、读序、导航与空间组织。verdict 填 avoidable（无内容理由的结构重复）、necessary（任务或必要组件）、brand（既有品牌约束）、distinct（未见该类重复）或 unknown。写一句可定位的观察；无法比较写明 missing_reason。仅颜色、字体相似不足以认定构图重复。
+
+交回自己的两张表。可保留表头和预填编号，将未完成行留空并说明原因。不要在备注中填写姓名、账号或其他身份资料。

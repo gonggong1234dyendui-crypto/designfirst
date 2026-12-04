@@ -1,0 +1,11 @@
+{
+  "gauges/brief.json": "33d2a497d3e015d2f401b6b821322322aa6fec73e2a86dd7806a7f9790bf82c7",
+  "gauges/gauges.csv": "619633e45be7531fae1b5cf011c0bcdc1dfa059e3b1328f8977b213a543f220f",
+  "NOTICE.txt": "213b959873147e2214d12d249dd6bee73bf65469dca8eeb12d129ef41df4d096",
+  "queue/brief.json": "1896ff640996183a87fb1aa67a066339d9d2286bf19f2c1ac7eabd04e8956dd8",
+  "queue/jobs.json": "81af9cf38aa8d29c27b064c25203756ed97e41075f018d2f2694ac0a54ea3e38",
+  "reader/brief.json": "0eb7c044255d392f01385215dcfc6554eee070904e0b87c35fcc7a3264b88b9e",
+  "reader/copy.json": "2f9dfb874d27cf5d8db52b55878a11193f6c92675dbf4a065cef853fd0e305a2",
+  "reserve/brief.json": "9fade4c2aa40f3e023cd000835e21dab02ac0f3b98e7a3b6badb39eb4573a32a",
+  "reserve/snapshot/index.html": "eebad76367d138982b7f15c23ceb32135287a989fde7efe768ff2c3e4213cd62"
+}

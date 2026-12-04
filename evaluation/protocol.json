@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "designfirst": "0.1.0",
+  "unslop": "heydamir/unslop@620163eedb3529d9cd23a3994ed8d287d06f760d",
+  "tasks": ["reader", "queue", "gauges", "reserve"],
+  "pilot_task": "reader",
+  "batches": 3,
+  "draft_minutes": 24,
+  "revision_minutes": 16,
+  "preference": "automatic",
+  "external_feedback_rounds": 0,
+  "judges": ["01", "02", "03"],
+  "views": {"desktop": [1440, 900], "mobile": [390, 844], "reflow": [320, 844]},
+  "environment": {
+    "model": "unavailable",
+    "reasoning_effort": "unavailable",
+    "host_version": "unavailable",
+    "browser_os_device": "unavailable",
+    "dependency_versions": "unavailable",
+    "available_tools": "unavailable",
+    "token_limit": "unavailable",
+    "proxy_budget": "24 + 16 elapsed minutes, including tools and review, per final submission"
+  }
+}
