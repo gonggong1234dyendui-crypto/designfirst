@@ -1,0 +1,32 @@
+:root { color-scheme: light; scrollbar-gutter: stable; background: #f6f5ec; color: #233b35; font: 100%/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box }
+body { margin: 0 auto; padding: clamp(1rem, 4vw, 4rem); max-width: 79rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 3px solid; padding-top: .75rem; }
+header strong { font: italic 1.5rem/1.3 Georgia, serif; }
+header span, #count, .kind { font-size: .875rem; }
+.lookup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); align-items: end; gap: 2rem; padding: clamp(2rem, 8vw, 6rem) 0 2.25rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+h1 { margin: 0; font-size: clamp(3.1rem, 7.2vw, 6.5rem); line-height: .96; letter-spacing: -.045em; }
+.search label { display: block; margin-bottom: .4rem; }
+.field { display: flex; background: #fffef8; border: 1px solid #6f7f70; }
+.field input, .field button { font: inherit; color: inherit; background: transparent; border: 0; padding: .6rem; }
+.field input { width: 100%; min-width: 0; }
+.field button { text-decoration: underline; cursor: pointer; }
+input::-webkit-search-cancel-button { appearance: none }
+:focus-visible { outline: 3px solid #99452a; outline-offset: 2px; }
+#count { margin: 0 0 .55rem; color: #4f6257; }
+article { display: grid; grid-template-columns: minmax(6rem, .65fr) minmax(0, 2fr) minmax(0, 2.5fr); gap: 1.5rem; align-items: start; border-top: 1px solid #829088; padding: 1.45rem 0; }
+[hidden] { display: none }
+h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.1; overflow-wrap: anywhere; }
+.kind { padding-top: .18rem; color: #576153; }
+.copy { max-width: 47ch; }
+.copy p { margin: 0; }
+details { margin-top: .65rem; }
+summary { width: fit-content; color: #24574b; text-decoration: underline; text-underline-offset: .21em; cursor: pointer; }
+details p { border-left: 2px solid #809586; padding-left: .8rem; }
+details[open] p { margin-top: .6rem; }
+@media (max-width: 42rem) {
+  .lookup, article { grid-template-columns: minmax(0,1fr); }
+  .lookup { gap: 1.4rem; padding: 2.4rem 0 1.5rem; }
+  article { gap: .5rem; padding: .95rem 0 1.25rem; }
+}

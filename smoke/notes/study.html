@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waterline · Composition study</title>
+<style>
+  * { box-sizing: border-box }
+  body { max-width: 74rem; margin: auto; padding: 2rem; color: #18342f; background: #faf9f3; font: 16px/1.55 system-ui, sans-serif }
+  header { padding-block: 1rem 2.5rem; border-block-start: 3px solid; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12 }
+  h1 { font-size: 3rem; margin: .6rem 0 }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); margin: .5rem 0 1rem; }
+  p { max-width: 45ch; margin: .75rem 0 }
+  article { border-top: 1px solid; padding-block: .85rem }
+  .spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem }
+  .rows article { display: grid; grid-template-columns: 6rem minmax(8rem, 2fr) minmax(12rem, 3fr); gap: 1.25rem }
+  .rows article > * { margin-top: 0 }
+  @media (max-width: 34rem) { .spread, .rows article { display: block } }
+</style></head><body><header><span>Waterline / Sample field handbook</span><h1>Bank traces</h1></header>
+<main id="entries"></main><script src="entries.js"></script><script>
+  const index = document.getElementById('entries');
+  index.className = new URLSearchParams(location.search).get('layout') === 'spread' ? 'spread' : 'rows';
+  for (const entry of fieldEntries) {
+    const article = document.createElement('article');
+    const kind = document.createElement('span');
+    kind.textContent = entry.kind;
+    const term = document.createElement('h2');
+    term.textContent = entry.term;
+    const description = document.createElement('p');
+    description.textContent = entry.definition;
+    article.append(kind, term, description);
+    index.append(article);
+  }
+</script></body></html>
