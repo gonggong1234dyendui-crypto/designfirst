@@ -1,36 +1,54 @@
-# 0.1.0 验收记录
+# Verification record
 
-日期为 2026-12-04。独立项目使用 Windows 11 build 26200、Python 3.14.7、Node 24.22.1、Edge 158.0.4370.45 和 codex-cli 0.171.0-alpha.13.2。项目未安装额外依赖。开发和测试只使用本项目的小型原创材料。页面从本地文件打开，浏览器使用独立临时配置和系统分配的回环调试端口。没有连接生产应用来做探测。
+## Reproduce 0.1.1
 
-## 可以重现的通过项
+Extract the maintainer source archive into an empty directory, enter `DesignFirst/` and run the commands below. The preservation audit identifies which behaviors were exercised and where the evidence ends. [0.1.1 audit](AUDIT.md)
 
-| 检查 | 实际结果 | 重现入口 |
+```text
+python -B tools/release.py pack
+python -B tools/release.py verify dist/designfirst-0.1.1.zip
+python -B -m unittest discover -s tests -v
+python -B evaluation/test_bench.py
+python -B evaluation/bench.py plan --phase formal --seed 8056331 --out .work/formal-en
+node smoke/replay.mjs
+python -B tools/release.py source
+```
+
+Use a new output directory each time you generate a plan. Version 0.1.1 locks the English content and protocol. To replay a historical plan with these tools, set `DESIGNFIRST_V010_SOURCE` to the extracted 0.1.0 `DesignFirst/` directory and use the original protocol or saved plan. A formal plan reserves output slots. Producing real entries and inviting judges are separate experiments. [Study and replay instructions](evaluation/README.md) · [Host discovery and invocation](MAINTENANCE.md) · [Browser replay and manual steps](smoke/README.md)
+
+## Historical acceptance record for 0.1.0
+
+These results were recorded on 2026-12-04. The isolated project used Windows 11 build 26200, Python 3.14.7, Node 24.22.1, Edge 158.0.4370.45 and codex-cli 0.171.0-alpha.13.2. The project installed no additional dependencies. Development and testing used the project's small, original materials. Pages opened from local files. The browser used a dedicated temporary profile and an OS-assigned loopback debugging port. The probe ran independently of production applications.
+
+### Reproducible passes
+
+| Check | Observed result for 0.1.0 | Reproduce with the 0.1.0 source |
 | --- | --- | --- |
-| 打包与项目安装，3 项 | 检查干净解压后的 9 个文件（含 Apache-2.0 许可证）、相对引用、目录与字符串版本。在带空格的项目目录执行安装后的脚本。错误版本、缺失引用、多余文件和未填写的模板均被拒绝。相同源码两次打包的 SHA-256 一致。 | `python -B -m unittest discover -s tests -p test_release.py -v` |
-| 交接逻辑，16 项 | 完整与精简、先交接后交付、选 B、明确跳过且推荐为 B、自动与无人值守、尚未答复、缺少独立上下文、截图未看、缺文件、错误引用、摘要变更与跨轮复用均得到预期结果。已知正式实现问题为 exit 2，无效输入为 exit 1。 | `python -B -m unittest discover -s tests -p test_records.py -v` |
-| 盲评管道，9 项 | 合成预跑覆盖三组，核对 36 槽正式计划。相同 seed 可重放；密钥与评委包分开。覆盖 PNG 与 ZIP 元数据、参数或分组错配、缺评分、失败按 1 分重算、基础设施未知、并列、超限、逐题等权、留一题及原始分追溯。 | `python -B evaluation/test_bench.py` |
-| 浏览器，51 条断言 | 原生页面与注册升级的 Web Component 实跑。新页测试原型与成品、搜索、空结果、键盘展开及恢复；组件复现截断并验证提交、复位、焦点和宽屏原布局。 | `node smoke/replay.mjs` |
-| 项目发现与真实调用 | 在隔离项目根目录把 ZIP 手动解压至 `.agents/skills/`。Codex 报出 `repo` 范围和正确路径；给该条目发送一次真正的 skill 类型输入，模型答出只有正文给出的“最长地名、换乘站与班车归属”的放弃条件。 | [宿主复现命令](MAINTENANCE.md) |
-| 实测记录与分离评审 | 真实截图和状态分别写成完整记录和精简记录。完整交接、完整交付、精简交付三项通过校验。另开无继承的模型会话，只给手机读者任务与两张数字命名截图；它定位到第二条 Sediment 词条，并读出了粗砂上方浅色带的识别线索。 | [记录格式与校验](skills/designfirst/references/records.md) |
+| Packaging and project installation, 3 tests | Checked 9 cleanly extracted files including the Apache-2.0 license, relative links, directory name and string version. Ran the installed script in a project path containing spaces. Wrong versions, missing references, extra files and unfilled templates were rejected. Two builds from identical sources had the same SHA-256. | `python -B -m unittest discover -s tests -p test_release.py -v` |
+| Record logic, 16 tests | Observed the expected outcomes for full and compact workflows, handoff before delivery, choice B, explicit skip with B recommended, automatic and unattended operation, pending answers, missing independent context, unexamined screenshots, missing files, bad references, digest changes and cross-run reuse. A documented problem in the production implementation returned exit 2. Invalid input returned exit 1. | `python -B -m unittest discover -s tests -p test_records.py -v` |
+| Blind-evaluation pipeline, 9 tests | A synthetic pilot covered all three conditions and the formal plan had 36 slots. Replayed a seed and separated the key from the judge package. Covered PNG and ZIP metadata, parameter or condition mismatches, missing ratings, recalculating failures at score 1, unknown infrastructure status, ties, exceeded limits, equal weighting per brief, leave-one-brief-out analyses and tracing scores to raw ratings. | `python -B evaluation/test_bench.py` |
+| Browser, 51 assertions | Ran a native page and a registered, upgraded Web Component. For the new page, exercised the prototypes and final page, search, empty results, keyboard disclosure and recovery. For the component, reproduced clipping and verified submit, reset, focus and the original wide layout. | `node smoke/replay.mjs` |
+| Project discovery and real invocation | Manually extracted the ZIP to `.agents/skills/` in an isolated project. Codex returned the `repo` scope and correct path. A real typed skill invocation elicited the rejection criterion found only in the body of the skill, involving the longest place name, transfer stop and which service it belongs to. | [Host probe](MAINTENANCE.md) |
+| Observed runs and separate review | Recorded actual screenshots and states in full and compact records. The full handoff, full delivery and compact delivery each passed validation. A fresh model session without inherited context received only a mobile reader's task and two numerically named screenshots. It found the second Sediment entry and read its identifying clue about the pale band above coarse sand. | [Record format and validation](skills/designfirst/references/records.md) |
 
-开发机另用 skill-creator 附带的 `quick_validate.py` 检查了 front matter，返回 `Skill is valid!`。发行包校验器专门支持本项目使用的 YAML 写法，详情见[维护说明](MAINTENANCE.md)。
+On the development machine, `quick_validate.py` from skill-creator also checked the front matter and returned `Skill is valid!` The release verifier supports the project's particular YAML syntax. [Maintenance guide](MAINTENANCE.md)
 
-## 浏览器观察与返工
+### Browser observations and rework
 
-- 内容页使用了相同的三条英文词条。在 680 × 780 的三栏原型中，中栏长标题使其释义比两侧低 54 像素。逐行原型保持题名和释义对齐；成品在窄屏将同一条内容上下排列。另观察到过滤后搜索框右端从 x=359 跳至 x=374，修复后在初始和过滤状态均为 x=359。
-- 已有工单在 320 像素宽的冻结快照中出现水平溢出，Tab 能到达按钮但焦点环被裁。修复后 320 与 360 像素均显示完整按钮和焦点；按 Enter 只提交一次，焦点保留。1440 像素桌面操作仍然并排。
-- 最终原始冒烟运行保存 13 张 PNG，制作夹具的观察者逐张打开查阅，另有机器可读的几何和键盘结果。重跑生成的新截图只表示已截取，须由新的观察者另记查阅。测试发现过 Edge 启动器早退及模拟 Enter 缺少字符事件，两处修正后再次执行。
-- 单独一次前向试用把借阅页原始快照交给没有设计历史的执行者，实际修复后在 320 与 360 像素下用键盘预约和撤销，查看四张前后截图。本次使用候选包；最终包将能力试用提前到选媒介前，已另行通过真实宿主发现与调用。该练习的原始页面随维护者源码提供。
+- The content page used the same three English entries. In the three-column prototype at 680 × 780, the long middle heading pushed its definition 54 pixels below the neighboring definitions. The rows prototype kept each term and definition aligned. At narrow widths the final page stacked each term with its own content. Filtering initially moved the search field's right edge from x=359 to x=374. After the fix it stayed at x=359 before and after filtering.
+- The frozen work-order snapshot overflowed horizontally at 320 pixels. Tab reached the button, but its focus ring was clipped. After the fix the full button and focus indicator were visible at 320 and 360 pixels. Enter submitted once and focus stayed on the button. Desktop actions remained side by side at 1440 pixels.
+- The final original smoke run saved 13 PNGs. The fixture observer opened every one. Machine-readable geometry and keyboard results accompanied them. A new replay captures new screenshots, which require a new observer's inspection record. Testing found an Edge launcher that exited early and a simulated Enter that lacked a character event. The replay was rerun after both fixes.
+- In a separate forward trial, an implementer without the design history received the original reservation snapshot, repaired it, exercised keyboard reservation and cancellation at 320 and 360 pixels, and inspected four before-and-after screenshots. The trial used a candidate package. The final 0.1.0 package moved the capability check before medium selection and underwent a separate real-host discovery and invocation test. The original exercise page ships with the 0.1.0 maintainer source.
 
-## 验证边界
+### Limits of the 0.1.0 evidence
 
-记录夹具验证选择与证据规则；本次没有真人在选项控件中作答。真实模型调用测试使用非交互入口。分离上下文的读者复核仅涵盖截图。移动检查是桌面 Edge 的 CSS 视口模拟，本次没有实体手机、读屏语音、完整 WCAG 审核或 React/Vue 运行结果。
+Record fixtures tested the decision and evidence rules. No human answered a choice control in this run. The real model invocation used a noninteractive entry point. The separate-context reader review covered screenshots only. Mobile checks simulated CSS viewports in desktop Edge. Physical phones, screen-reader speech, a full WCAG audit and React/Vue execution remained untested.
 
-正式评委表仅含表头。评测工具已测，三组真实质量对照未执行。36 个输出位是实验设计，合成数据仅用于验证管道。没有真人评分或产品质量排名。
+The formal ratings file contained its header only. The pipeline was tested with synthetic data. The 36 slots describe the experimental design. The real three-condition quality comparison, human ratings and product-quality ranking remained outstanding.
 
-## 本地重测
+### Rerun the historical release
 
-从维护者源码 ZIP 解压出的 `DesignFirst/` 根目录运行以下命令。本机重测同时核对了源码白名单、两个包的条目和可重建性。正式清单可通过下方命令单独生成，无需启动模型或生成作品。
+Use the root of `DesignFirst/` extracted from the [0.1.0 maintainer source](https://github.com/gonggong1234dyendui-crypto/designfirst/releases/download/v0.1.0/designfirst-0.1.0-source.zip). The original local rerun also checked the source allowlist, both ZIP inventories and reproducibility. The formal plan can be generated independently without starting a model or producing study entries.
 
 ```text
 python -B tools/release.py pack
@@ -42,4 +60,4 @@ node smoke/replay.mjs
 python -B tools/release.py source
 ```
 
-重复生成计划时换一个空目录。每轮浏览器重放会创建自己的结果目录。源包中的公开资料可用于重现流程；本机验收截图、运行记录、宿主安装副本与评测密钥各自留在工作目录并排除出分发。
+Select an empty directory for each new plan. Each browser replay creates its own results directory. The public source contains the materials required to reproduce the procedure. Local acceptance screenshots, run records, installed host copies and evaluation keys stay in their own working directories outside the distribution.
