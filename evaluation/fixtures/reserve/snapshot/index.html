@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>地景阅览室 · 借阅单</title>
+<title>Landscape Reading Room · Loan Request</title>
 <style>
 * { box-sizing: border-box } body { margin: 0; color: #24362d; background: #f7f6f0; font: 18px/1.6 system-ui,sans-serif }
 main { margin: 3rem auto; max-width: 34rem; padding: 1.25rem } h1 { font: 2rem Georgia,serif } .actions { padding: 2px; overflow: hidden }
 button { font: inherit; color: #fff; background: #30493b; padding: .75rem 1.25rem; border: 0; white-space: nowrap } button:focus { outline: 0 }
 </style>
-<main><header>地景阅览室</header><h1>手绘地图借阅单</h1><p>薄纸原件仅供在室内查阅。预约后保留至当日闭馆。</p>
-<div class="actions"><button id="booking" aria-pressed="false">预约周末到馆查阅这份手绘地景调查地图原件</button></div>
-<p id="status" aria-live="polite">尚未预约</p></main>
+<main><header>Landscape Reading Room</header><h1>Hand-drawn map loan request</h1><p>The original landscape survey map is on thin paper and may only be consulted in the reading room. A reservation holds it until closing today.</p>
+<div class="actions"><button id="booking" aria-pressed="false">Book the original hand-drawn map for a weekend visit</button></div>
+<p id="status" aria-live="polite">Not reserved</p></main>
 <script>
 const booking = document.querySelector('#booking');
 const initial = booking.textContent;
 booking.addEventListener('click', () => {
   const reserved = booking.getAttribute('aria-pressed') !== 'true';
   booking.setAttribute('aria-pressed', String(reserved));
-  booking.textContent = reserved ? '撤销本次预约' : initial;
-  document.querySelector('#status').textContent = reserved ? '已预约' : '尚未预约';
+  booking.textContent = reserved ? 'Cancel this reservation' : initial;
+  document.querySelector('#status').textContent = reserved ? 'Reserved' : 'Not reserved';
 });
 </script></html>

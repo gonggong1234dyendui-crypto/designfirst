@@ -1,25 +1,25 @@
 ---
 name: designfirst
-description: 用真实内容、可见原型与操作回归设计和实现前端界面。适用于新页面、信息重排、交互变更及既有组件的局部修复。纯后端、数据迁移和非界面逻辑沿用原项目流程。
+description: Design and implement frontends using real content, viewable prototypes, and regression checks on user actions. Use for new pages, changes to information order or interaction, and local fixes to existing components. Follow the project's usual workflow for backend-only work, data migrations, and non-UI logic.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # DesignFirst
 
-先判定改动会影响谁、哪项任务、哪一块界面。用户给出的设计稿、设计系统、素材许可、无障碍要求和允许修改的范围优先。有定稿就从稿中尚未解决的内容、断点或状态入手。用用户的语言工作。
+First identify who is affected, which task changes, and which part of the interface is involved. The user's mockups, design system, asset licenses, accessibility requirements, and permitted scope take priority. With an approved design, start with the content, breakpoints, or states it leaves unresolved. Work in the user's language. Read each reference when its task arises.
 
-选媒介前，按[能力与证据](references/evidence.md)用当前项目的一小段内容试开预览。把本次能用的浏览器、截图查阅、键盘、评审和对话能力记下来，以成功动作或产物为据。
+Before choosing a medium, try opening a preview with a small piece of content from this project. Follow [Capabilities and evidence](references/evidence.md). Record the browser, screenshot inspection, keyboard, review, and conversation capabilities available this time. Base each claim on a successful action or an artifact.
 
-**局部修复**　按钮换行、焦点被挡、单个断点或成熟组件内的有限修改，直接在原组件上复现。例如用原来的长标签和键盘在失败宽度打开对话框，记录遮挡位置；试改后回到同一宽度和焦点，再验相邻宽度与原操作。留一条方便复查的记录即可。若发现另一处需要重排，指出影响，请用户决定是否扩大范围。
+**Local fix.** For a wrapping button label, obscured focus, a single breakpoint, or a limited change within an established component, reproduce the issue in the component itself. For example, open the dialog with the keyboard at the failing width, using the original long label. Record where focus is obscured. After trying the fix, return to the same width and focus position, then check a neighboring width and repeat the original action. One record that another person can revisit is enough. If another area turns out to need rearranging, explain the impact and let the user decide whether to extend the scope.
 
-**完整流程**　新产品、新页面、主信息重排或核心交互变化时，按下列顺序做出可以检查的决定。前一个试验推翻假设时，可以回到对应步骤。
+**Full workflow.** For a new product or page, a reordering of the main information, or a change to a core interaction, make the following decisions in order so they can be checked. When an experiment overturns an assumption, you can return to the relevant step.
 
-1. 读简报和真实材料。挑出一段代表内容、一条用户路径、一个最可能破坏布局的边界。注明受限的品牌资产与未知项。数据缺失时使用有代表性的长短、缺值与语义，并标为示例；只写产品需要的功能和文案。
-2. 找到代价最大的不确定处。给用户一句可观察的判据，如“用最长地名找换乘站；如果换行后再也看不出它属于哪一班车，就放弃这种排列”。先安排读序、从属关系和空间。存在两种实质不同的组织方式时，用同一内容和资源做两个可打开的低成本切片。需求或契约已决定结构时，指出约束并只做一个。具体做法见[原型与取舍](references/prototypes.md)。
-3. 打开原型，看一项内容或状态变化，记录发生的位置和后果，决定保留、修订或放弃。涉及操作时实际走一步。依据观察确定字体层级、对齐、色彩和动效各自承担的工作。
-4. 首次有值得用户选择的方向时，可以主动问一次。给出预览或打开方法、实质差别、推荐项及原因，接受 A、B、自定义或“跳过／你定”。明确跳过即采用本次推荐；预授权自动或入口确实无法交互时直接采用并记下原因。交互会话等待决定期间保留待定状态，不把沉默解释为同意。聊天即可完成选择。
-5. 把选定原型、内容读序、关键状态与响应式关系、可随技术栈调整的部分、验收动作和未验证点交给实现者。先在目标栈打通一条真实路径，再铺开其余实现。复用项目的组件语义、资源和代码习惯；约束迫使主信息或交互改变时，用相同内容比较替代办法，更新决定。
-6. 在正式实现上打开关键视口，走完主任务与一个会出错的状态，与选中的原型核对。改了问题就重看同一状态，满足约束且没有可指认的问题即可结束。交付实际产物、具体观察和证据缺口。长期适用的设计约定经项目选择后写入已有版本管理文件，本轮试验另存。
+1. Read the brief and the actual materials. Pick a representative piece of content, one user path, and the boundary condition most likely to break the layout. Identify brand asset restrictions and unknowns. Where data is missing, use examples with representative lengths, missing values, and realistic meaning, and label them as examples. Include only the functionality and copy the product needs.
+2. Find the uncertainty that would cost the most to get wrong. Give the user an observable criterion in one sentence. For example, “Look for the transfer stop using the longest place name and abandon this arrangement if the name wraps and you can no longer tell which particular scheduled bus departure the stop belongs to.” Establish reading order, which items belong together, and how they share the space. If two substantially different ways of organizing the content are plausible, use the same content and assets to make two inexpensive slices that can be opened and inspected. If the requirements or an implementation contract already determine the structure, identify that constraint and make just one slice. See [Prototypes and trade-offs](references/prototypes.md).
+3. Open the prototype and vary one item of content or one state. Record where the change shows up and its consequence, then decide whether to keep, revise, or discard the direction. For an interaction, actually perform a step. Use the observation to decide what the typographic hierarchy, alignment, color, and motion each need to do.
+4. The first time there is a direction worth putting to the user, you may ask once. Show a preview or how to open it. Give the substantive difference, your recommendation, and the reason. Accept A, B, a custom direction, or “skip / you decide.” On an explicit skip, use the recommendation for this decision. If the user authorized automatic decisions in advance or the entry point genuinely cannot receive input, use the recommendation directly and record why. In an interactive session, leave an outstanding decision pending until the user answers. Silence does not constitute consent. An ordinary chat reply is sufficient.
+5. Hand the implementer the selected prototype, content and reading order, key states and responsive relationships, what can vary with the stack, acceptance actions, and points still to verify. Get one real user path working in the target stack before building out the rest. Reuse project component semantics, assets, and coding conventions. If a constraint forces a change to the main information or interaction, compare alternatives with the same content and update the decision.
+6. Open the implementation at the key viewport sizes. Complete the main task and exercise a state in which something goes wrong. Compare the results with the selected prototype. After a fix, revisit the same state. You can stop when the constraints are satisfied and you can identify no further issue. Deliver the actual artifacts, concrete observations, and gaps in the evidence. If the project chooses to retain a lasting design convention, put it in an existing version-controlled file. Store this run's experiments separately.
 
-按需要用[交接记录及校验命令](references/records.md)保存可复查的证据。一个运行一个目录，可用 `.designfirst/runs/<id>/`；一个文件指定一个写入者。只有每次校验入口能核对其收到的记录，宿主仍控制执行。需要不同起点的教学演示时读[三个产品片段](references/examples.md)。
+Use [Handoff records and validation commands](references/records.md) when you need to preserve evidence for another check. Give each run its own directory, such as `.designfirst/runs/<id>/`, and each file a single writer. The validator checks only the record passed to that invocation. The host controls execution. For teaching examples with different starting points, see [Three product examples](references/examples.md).

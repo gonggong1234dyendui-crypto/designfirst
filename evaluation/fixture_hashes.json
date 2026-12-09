@@ -1,11 +1,11 @@
 {
-  "gauges/brief.json": "33d2a497d3e015d2f401b6b821322322aa6fec73e2a86dd7806a7f9790bf82c7",
-  "gauges/gauges.csv": "619633e45be7531fae1b5cf011c0bcdc1dfa059e3b1328f8977b213a543f220f",
-  "NOTICE.txt": "213b959873147e2214d12d249dd6bee73bf65469dca8eeb12d129ef41df4d096",
-  "queue/brief.json": "1896ff640996183a87fb1aa67a066339d9d2286bf19f2c1ac7eabd04e8956dd8",
-  "queue/jobs.json": "81af9cf38aa8d29c27b064c25203756ed97e41075f018d2f2694ac0a54ea3e38",
-  "reader/brief.json": "0eb7c044255d392f01385215dcfc6554eee070904e0b87c35fcc7a3264b88b9e",
-  "reader/copy.json": "2f9dfb874d27cf5d8db52b55878a11193f6c92675dbf4a065cef853fd0e305a2",
-  "reserve/brief.json": "9fade4c2aa40f3e023cd000835e21dab02ac0f3b98e7a3b6badb39eb4573a32a",
-  "reserve/snapshot/index.html": "eebad76367d138982b7f15c23ceb32135287a989fde7efe768ff2c3e4213cd62"
+  "gauges/brief.json": "e5201a71f287fbe54de5339abef0e1d5816ec54afe0ce9dc234f5ace2f8ae538",
+  "gauges/gauges.csv": "b2a933957d6b78b2e91b2a9715c0e31c4b36c78e506763a6a9057fa5cfde19ae",
+  "NOTICE.txt": "0c088364fdfc5e7b1776f72fdbfe6fcbbcfc145d9332dde60021e8d8d4e4317a",
+  "queue/brief.json": "1149d9065e7c735266b4aa1bcb6c31b402226f19e930091498f036b8c422ef3d",
+  "queue/jobs.json": "580c78a87baacf246d6ea5f7de7214bb32aabea42f31e67f7d74e807f5040763",
+  "reader/brief.json": "0604c499da59bfb9e1ae181ee972093313d1cfd5d7f3d3953ba990f6be5666dd",
+  "reader/copy.json": "a4bc25ef6e8eddea23c5b909b66072ce5e9922d4d6f478702f57bf5526e49ee2",
+  "reserve/brief.json": "4b8d0eafa6023009f2485f9ebf8f4e54e5f94ebacb46f289073e4b0505a57ba8",
+  "reserve/snapshot/index.html": "ec7523cfa1c47e3cac2ff07ec2207e369c0d307995d13f74850bfb423c96d044"
 }

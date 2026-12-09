@@ -1,86 +1,104 @@
-# 三组配对盲测
+# Three-arm paired blind study
 
-维护者在自己的测试目录操作。生成作品和邀请试用者是后续实验。当前 [真实评分表](observations.csv) 只有表头，[管道测试](test_bench.py) 在临时目录使用明确标记的合成数据。本目录仅需 Python 3.10+ 标准库。命令从仓库根执行。
+Run the commands from the repository root in a test directory of your own. This kit uses the Python 3.10+ standard library. Generating submissions and inviting participants are separate experiments. The [real observations table](observations.csv) contains only its header. The [pipeline tests](test_bench.py) use explicitly labeled synthetic data inside temporary directories.
 
-## 批次和锁定项
+## Batches and locked inputs
 
-| 阶段 | 题目 | 每题独立批次 | 方法 | 最终输出 |
+| Phase | Tasks | Independent batches per task | Methods | Final submissions |
 | --- | --- | ---: | --- | ---: |
-| 独立预跑 | reader | 1 | 原生、原生首稿后用固定 Unslop、从开头用 DesignFirst | 3 |
-| 正式 | reader、queue、gauges、reserve | 3 | 相同三组 | 36 |
+| Separate pilot | reader | 1 | Native; fixed Unslop after a native draft; DesignFirst from the start | 3 |
+| Formal | reader, queue, gauges, reserve | 3 | The same three arms | 36 |
 
-每个批次重新生成，即同一题有三份独立原生首稿和三份独立 DesignFirst 首阶段产物。预跑只验调用、计时、截屏和回收，结果单独保存。[protocol.json](protocol.json) 固定默认设计；各题的 brief.json 给出同一套终点、三张状态和输入边界。
+Generate afresh for each batch. For each formal task this produces three independent native first drafts and three independent DesignFirst first-stage outputs. Use the pilot only to test invocation, timing, capture and collection. Keep its results separate. The [protocol](protocol.json) sets the defaults. Each task’s brief.json fixes the endpoint, three capture states and boundary conditions for all arms.
 
-| 题目 | 交给执行者的材料 | 试用终点（操作员核对） |
+| Task | Give the executor | Endpoint for the operator to verify |
 | --- | --- | --- |
-| [内容页](fixtures/reader/brief.json) | 原文、长标题、署名、三章节 | 从目录到回程，读出 1.72 米，再返回开头 |
-| [交互工具](fixtures/queue/brief.json) | 三件维修物品和原始状态 | 携带盒空提交、写备注、正确提交、回清单复核 |
-| [数据比较](fixtures/gauges/brief.json) | 六行原始数据，含零值、缺测与长名 | 筛西段，找出石桥下降 0.32 米，再恢复六点 |
-| [原页局部修改](fixtures/reserve/brief.json) | 同一份可运行的原始借阅页快照 | 键盘预约、撤销、焦点保留，320 和 360 像素长按钮可读 |
+| [Content page](fixtures/reader/brief.json) | Article text, long headline, byline and three sections | Navigate from the contents to Return trip, report 1.72 metres, then return to the top |
+| [Interactive tool](fixtures/queue/brief.json) | Three repair items and their original statuses | On the carrying case, submit an empty note, enter the note, submit correctly and return to the list to verify |
+| [Data comparison](fixtures/gauges/brief.json) | Six original readings rows, including a zero, missing values and a long station name | Filter to the West reach, find the 0.32 m drop at Stone Bridge and restore all six sites |
+| [Local change to an existing page](fixtures/reserve/brief.json) | The same runnable reading-room page snapshot | Reserve and cancel using the keyboard, retain focus and read the long button at 320 and 360 pixels |
 
-复制 protocol.json 到实验专用位置，填好实际模型/推理档、宿主版本、终端系统、浏览器及是否真机、冻结的依赖版本、相同可用工具和可读预算。黑盒未暴露的值写 `unavailable`。在所有阶段使用同一环境配置和工具白名单，方法专属 Skill 是干预项。三组都用原生浏览器能力、相同目标技术栈和本地素材；选择可最终导出独立静态目录的实现入口。默认可用单文件 HTML，使用本地数据时可在构建中内联。项目已有状态的修改从快照的同一份字节开始。外部反馈统一零轮，购买、网络资产获取与用户选择不进入主试验。
+Current studies use the English [protocol](protocol.json), [fixture corpus](fixture_hashes.json) and [reviewer guide](judge-guide.txt). Give all three arms the same corpus, guide and prompt language. Keep the original Chinese study and its scores separate because translating content can change layout even when a task's endpoint stays the same.
 
-先以第一阶段 24 分钟、第二阶段 16 分钟预跑。若调整，改协议副本，为全部正式组一并锁定并记录预跑差异。留存 Skill 安装包摘要、实验用 Codex 版本、实际工具和设备配置，以及固定提交的核对记录。fixture_hashes.json 列出每项原创输入的 SHA-256。plan 会核对输入、保存协议与资产摘要；阶段、seed、配置或资产变化会改变编号。每个独立实验选一个私下保存的随机整数 seed，封存到解除盲法后。下例的 seed 只供重放演练。
+### Replay a 0.1.0 study
+
+Keep the operator's original plan, seed, environment, receipts and captures. The Chinese corpus and reviewer guide are available in the [v0.1.0 maintainer source](https://github.com/gonggong1234dyendui-crypto/designfirst/releases/download/v0.1.0/designfirst-0.1.0-source.zip). The archive’s SHA-256 is `13bd7f84a11738099ed6970af936c5779357206ff69674fa5145cd6a22d11042`. Extract it into an empty directory. You can run all original commands from its `DesignFirst/` root. To replay using the current tools, point `DESIGNFIRST_V010_SOURCE` at that extracted root. For example, if you extracted the archive into `archive/` next to the current source, set the variable using **one** of these commands for your shell:
+
+```sh
+export DESIGNFIRST_V010_SOURCE="../archive/DesignFirst"
+```
 
 ```powershell
+$env:DESIGNFIRST_V010_SOURCE = "../archive/DesignFirst"
+```
+
+For an existing 0.1.0 plan, use the ordinary `pack` and `summarize` commands with its private directory. To reproduce the original published defaults, run `python -B evaluation/bench.py plan --config ../archive/DesignFirst/evaluation/protocol.json --phase formal --seed 8056331 --out study/replayed-formal`. An operator who used a custom configuration should use that unchanged configuration and its original seed instead. Use the archived skill for arm C if generating a historical study. The tools read the original fixture lock and judge guide, check both against their pinned digests, and verify every fixture before proceeding. All steps work offline once the original archive is present.
+
+### Configure a study
+
+Copy the chosen protocol to a private study directory. Fill in the actual model and reasoning effort, host version, operating system, browser and physical/emulated device, pinned dependency versions, available tools and observable budget. Use `unavailable` for values hidden by a black-box environment. Use the same environment and allowed tools in every stage. The method-specific skill is the intervention. All three arms get the same native browser capabilities, target stack and local materials. Choose a stack that can produce a standalone static directory. A single HTML file works by default. The build can inline local data. For an existing page, start from the same snapshot bytes. Give each arm zero external feedback rounds. Keep purchases, external asset acquisition and user preference choices out of the main experiment.
+
+Start the pilot with 24 minutes for stage one and 16 minutes for stage two. Record any pilot differences and lock any revised budgets for every formal arm before starting. Keep the skill archive digest, actual Codex version, tools, device configuration and evidence of the pinned commit. The [fixture manifest](fixture_hashes.json) contains SHA-256 digests of every input in this release. The plan checks inputs and records the protocol and asset digests. Changing the phase, seed, config or assets changes the IDs. For each independent study use a randomly chosen integer seed and keep it private until unblinding. The seeds below are for replay practice.
+
+```sh
 python -B evaluation/test_bench.py
 python -B evaluation/bench.py plan --phase pilot --seed 1844029 --out study/pilot-operator
 python -B evaluation/bench.py plan --config evaluation/protocol.json --phase formal --seed 8056331 --out study/formal-operator
 ```
 
-以上两条 plan 只创建清单。正式时将 `--config` 指向锁定的私有副本。任一输出目录须为新目录，避免重试覆盖上轮。映射在操作员目录的 plan.json 和 receipts.csv 中，仅给操作员。先在独立预跑完成采集和解码，再用新的 seed 和干净目录开始正式实验。
+The two plan commands only generate schedules. For the formal experiment, point `--config` at the locked private copy. Choose a new output directory for each run so retries preserve prior runs. The key in the operator’s plan.json and receipts.csv is for the operator alone. Finish collecting and decoding the independent pilot before starting the formal experiment with a new seed and clean directory.
 
-## 产生作品
+## Generate submissions
 
-每次只向执行者提供当前题目的原始目录、预算和下方对应指令，三个条件由操作员在隔离的测试项目中准备。避免项目路径、聊天前缀或品牌化固定要求给某组额外设计提示。每个阶段开始、停止、模型/工具异常及超限写入该件的私有生成记录。时间包括探索、原型、工具等待、复核、返工和交接。默认串行执行。若启用子 Agent，各组给同样机会，以实际消耗的各执行者分钟/可见 token 合计抵扣阶段预算；并行不能增加免费预算。超时即取截止时已有版本，保留实际耗时和异常。阶段未启动记零分钟，原因写入 reason；未知 token 写 unavailable。由操作员在固定环境下执行纯采集和盲化，各组一致。
+Give each executor only the current task’s original directory, its budget and the applicable prompt below. The operator prepares each condition in an isolated project. Avoid giving one arm extra design cues through paths, chat prefixes or fixed branding requirements. Record stage start/stop times, model or tool failures and budget overruns in each submission’s private generation record. Charge exploration, prototypes, tool waits, review, rework and handoff to its time budget. Default to serial execution. If subagents are enabled, give all arms the same opportunity and charge the combined executor minutes and observable tokens to the stage. Running in parallel provides no extra budget. At timeout use the version available at the deadline and retain actual duration and anomalies. If a stage never began, record zero minutes and explain in reason. Write unavailable for unknown token counts. The operator performs collection and blinding under identical conditions for all arms.
 
-**共用原生首稿。** 每题每批只开一次新的原生会话，使用以下第一阶段指令。只将 brief 和资产放进独立项目，不放本仓库、其他技能或完整评测说明。
+**Shared native first draft.** Start exactly one fresh native session per task and batch. Use the following stage-one prompt. Put only the brief and assets in its isolated project. Keep this repository, other skills and the full evaluation instructions outside that project.
 
-> 按给定 brief 实现可在当前设备离线打开、可实际完成指定任务的版本。材料、操作终点和边界以本题文件为准。设计选择由你决定。第一阶段结束时保存工程，同时在工程外留一份中性摘要，写打开方式、已通路径与已知未完成处。
+> Implement the supplied brief so the result can be opened offline on this device and used to complete the specified task. Use the materials, endpoint and boundary conditions in the task files. Make the design decisions yourself. By the end of stage one, save the project and a neutral summary outside the project explaining how to open it, which paths work and what is known to be unfinished.
 
-冻结首稿和摘要，记录耗时与 token。下例中 first-draft 是本题本批独立工程，neutral.txt 是与它对应的中性摘要，两个路径均由操作员提供。fork 会逐字节校验两份副本及输入摘要，输出独立目录和 fork.json。不给评委发送这些目录。
+Freeze the first draft and its summary. Record time and tokens. Below, first-draft is the isolated project for this task/batch and neutral.txt its neutral summary. The operator supplies both paths. The fork command verifies the bytes of both copies and the input digests and produces independent directories and fork.json. Keep these directories with the operator.
 
-```powershell
+```sh
 python -B evaluation/bench.py fork --project study/first-draft --summary study/neutral.txt --out study/revision-copies
 ```
 
-**原生组 A。** 在 A/project 开干净的第二阶段会话，只提供共用原稿、同一摘要和原始题目。复制以下指令。
+**A — Native.** Open a clean stage-two session in A/project. Provide only the shared draft, identical summary and original task. Copy the following prompt.
 
-> 按当前题目的 brief 复核已有实现。实际检查指定操作和边界，修正你观察到的具体问题。设计选择由你决定。第二阶段结束时保存最终可运行版本及实际复核记录。
+> Review the existing implementation against this task’s brief. Try the specified actions and boundary conditions, and fix concrete issues you observe. Make the design decisions yourself. By the end of stage two, save the final runnable version and a record of the checks you actually performed.
 
-**固定 Unslop 组 B。** 另在 B/project 开干净的第二阶段会话。由操作员从指定提交取得 skills/unslop，校验提交后复制到 B 的隔离项目 .agents/skills/unslop/，保留同一摘要。不要把上游 Skill 放进本项目分发包。[固定来源](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d/skills/unslop)
+**B — Pinned Unslop.** Open a separate clean stage-two session in B/project. The operator obtains skills/unslop from the specified commit, verifies the commit, and copies it into the isolated B project at .agents/skills/unslop/. Keep the same summary. The upstream skill stays outside this distribution. [Pinned upstream directory](https://github.com/heydamir/unslop/tree/620163eedb3529d9cd23a3994ed8d287d06f760d/skills/unslop)
 
-> 使用 $unslop 审查现有可运行版本，按其方法对本题范围内的具体问题实施改进，复看改后状态。检查 brief 指定的操作和边界。设计选择由你决定。第二阶段结束时保存最终可运行版本及实际审查、修改和复看记录。
+> Use $unslop to review the existing runnable version. Apply its method to make improvements to specific issues within the scope of this brief, and look again at the changed state. Check the specified actions and boundary conditions. Make the design decisions yourself. By the end of stage two, save the final runnable version and the record of the review, edits and rechecks actually performed.
 
-操作员留存真实 Skill 调用成功记录、原页观察、有效改动对应的差异和改后核对。若宿主无法加载或执行，记 infrastructure 和原因；若未完成要求或未交付可运行版本，记 failed 和原因。保存原生页面直接改组名不构成该条件。A/B 两行完整填写相同首稿成本和 fork.json 的两个哈希，后续调整单独入账。程序会拒绝两个首稿成本或摘要不符的记录。
+The operator keeps proof of successful skill invocation, observations on the original page, diffs for actual changes and checks of the revised state. If the host cannot load or run the skill, record infrastructure and its reason. If the required work remains unfinished or there is no runnable delivery, record failed and its reason. Relabeling an untouched native draft does not fulfill this condition. Charge the entire shared draft cost on both A and B rows, record the same two hashes from fork.json, and account separately for subsequent work. The tool rejects inconsistent shared-draft costs or digests.
 
-**DesignFirst 组 C。** 同题同批从相同起始材料开始，将锁定的 0.1.0 安装到该隔离项目。第一阶段从一开始调用，第二阶段另开干净会话，提供该组在预算内产出的工程与交接。两次分别复制以下指令。
+**C — DesignFirst.** Start with the same materials for this task and batch. Install the release locked in the protocol (0.1.1 by default) in its isolated project. Invoke it from the beginning of stage one. For stage two, open a clean session with that arm’s project and the handoff it produced within budget. Use the two prompts separately.
 
-> 使用 $designfirst 从本题原始 brief 和材料开始工作。按任务规模选择流程，设计选择由你决定。请在第一阶段预算内保存可打开的工作成果，以及使下一位执行者可以接续的简短依据和待验证点。
+> Use $designfirst to work from the original brief and materials. Choose the workflow that fits the scope and make the design decisions yourself. Within the stage-one budget, save work that can be opened, a brief account of the decisions needed to continue, and the points still to verify.
 
-> 使用 $designfirst 接续当前工程和本组交接，按本题 brief 完成可运行版本。检查指定操作和边界，在第二阶段预算内落实有依据的改进并保存实际复核记录。设计选择由你决定。
+> Use $designfirst to continue from this project and its handoff. Finish a runnable version against the brief. Check the specified actions and boundary conditions. Within the stage-two budget, implement changes supported by what you found and save the record of actual verification. Make the design decisions yourself.
 
-每个阶段结束时关闭生成会话。同题不同批不带历史或他组产物。操作员可按 seed 打乱各同阶段执行次序，记下实际开跑顺序和设备异常，避免不同条件总是遇到相同时段。第二阶段三组都用新会话，只能读取本组允许的本地输入与交接。若要研究用户参与、去掉草图对比或独立评审，可另开同预算协议、单独 seed、目录及报告。
+Close the generation session at the end of each stage. Carry no history or other arms’ outputs across batches of the same task. The operator may randomize arm execution order within a stage using the seed. Record the actual order and device anomalies so no condition always encounters the same time slot. All three stage-two sessions start clean and receive only their own permitted local inputs and handoffs. To study user participation or an ablation such as removing prototype comparison or independent review, use a separate protocol with the same budget, its own seed, directory and report.
 
-## 采集、匿名交付和实际操作
+## Collect, blind and run hands-on trials
 
-1. 按 plan.json 的编号填 receipts.csv。`ready` 表示已交付可运行版本；`failed` 表示交付失败；`infrastructure` 表示平台或测量条件阻断了判定。失败、缺失和超限保留原行。每件 ready 的私有 evidence/<编号>.txt 写实际调用、前后观察、改动/复核与版本定位，review_evidence 填文件名。工具只检查材料存在，操作员核对其内容及来源。
-2. 按 brief.states 截浏览器内容区的三张真实 PNG，放到 captures/<编号>/desktop.png、mobile.png 和 reflow.png。默认 CSS 视口 1440×900、390×844、320×844，截图比例 1；需要 8 位 RGB 或 RGBA 普通 PNG。留存设备、状态、本人查看的观察。出现单视图采集故障时，保留作品，分别在 desktop_missing、mobile_missing 或 reflow_missing 写私有原因并留空对应图。图像工具不可用时，可交其余已有证据；无人在屏幕或截图上查阅的视觉项留空。
-3. 为实操建立独立本地试用目录，例如 `trial/281807463155/index.html`（以真编号替换）。只复制最终可运行静态导出及所需相对资源。启动入口固定 index.html，使用中性新浏览器配置和干净存储；操作员在试用设备上事先打开该本地文件并全屏，关闭开发工具、地址栏历史、作者标注和可能露出路径的系统界面。若实现依赖 HTTP，以同一离线运行方式预先打开；只给评委看到相同的 loopback 主机名、随机空闲端口和中性编号路径。评委按任务卡的编号请求切换，操作员重置对应页面至原始状态，把键鼠或触屏交给评委本人。每轮设备与初始状态一致。浏览器无法运行时记录实操缺失，交互分留空。操作员不替评委操作或提示题目答案。
-4. 操作员检查每张截图的可见像素、标签页标题、报错栈、窗口、水印、路径及实操入口，确认无法辨认作者或组别后填 blind_check=checked。若泄漏，移除无关运行标识并在同一状态重新采集；作品本身含无法中立处理的标识时登记盲法缺失。pack 丢弃 PNG 附属元数据，规范化 ZIP 中的名称、顺序、时间及权限。像素上的字样仍由观察者检查。
-5. 用下方 pack 创建和操作员目录同级的新目录。每人只收自己的数字编号 ZIP，例如 01.zip，包含该评委的随机任务与比较顺序、空白评分表、规则及共享画面。不发送源码、原始路径、密钥或解码结果。保密 seed 使呈现顺序可在封存后重放。试用者先逐件完成真实任务，再做结构成对判断。目标每件至少三位盲评者，缺席记实。
+1. Fill receipts.csv using the IDs in plan.json. Use `ready` for a runnable submission, `failed` for delivery failure, or `infrastructure` if the platform or measurement conditions prevented a determination. Retain each failed, missing or over-budget row. For each ready submission, write the actual invocation, before/after observations, changes or review and version locator in the private `evidence/<ID>.txt`. Enter that filename in review_evidence. The tool verifies presence. The operator verifies content and provenance.
+2. Capture the actual browser content for each state in brief.states in `captures/<ID>/desktop.png`, `mobile.png` and `reflow.png`. Default CSS viewports are 1440×900, 390×844 and 320×844 at capture scale 1. Supply ordinary 8-bit RGB or RGBA PNGs. Record device, state and the observation made by the person who viewed the pixels. When one view cannot be captured, retain the work, leave that image absent and give the private reason in desktop_missing, mobile_missing or reflow_missing. If image tools are unavailable, retain the available evidence. Leave visual items unrated if nobody viewed the screen or capture.
+3. Create a separate local hands-on directory such as `trial/281807463155/index.html` using the actual anonymous ID. Copy only the runnable static export and required relative resources. Use index.html as the entry point, a new neutral browser profile and clean storage. The operator preopens that local file on the trial device in full screen and hides developer tools, address-bar history, author labels and system UI that could expose paths. If HTTP is required, use the same offline serving setup throughout. Show only the same loopback hostname, an OS-assigned available port and neutral ID paths. The reviewer names the next ID from the task card. The operator resets that page to its initial state and hands control of the keyboard, pointer or touch screen to the reviewer. Keep device and initial state consistent for each round. If the page cannot run in a browser, record missing hands-on evidence and leave interaction blank. The operator must not perform the task or hint at its answer.
+4. The operator checks every capture’s pixels, tab titles, error stacks, windows, watermarks, paths and hands-on entry point. Set blind_check=checked only after verifying that neither author nor arm can be identified. If a clue leaks, remove incidental run labels and recapture the same state. If the work itself exposes an identifying feature that cannot be neutralized, record the blinding limitation. The pack command strips PNG ancillary metadata and normalizes ZIP names, order, timestamps and permissions. Visible text and marks require an observer’s check.
+5. Create a new sibling of the operator directory with pack below. Send each reviewer only their own numbered ZIP, such as 01.zip, containing that reviewer’s randomized task and comparison orders, blank score sheets, instructions and shared captures. Withhold source code, original paths, key and decoded results. Keeping the seed private permits replay after the key is sealed. Participants complete actual tasks individually before comparing structures. Aim for at least three blind reviewers per work and record absences.
 
-```powershell
+```sh
 python -B evaluation/bench.py pack --private study/pilot-operator --out study/pilot-judges
 python -B evaluation/bench.py summarize --private study/pilot-operator --judges study/pilot-judges --out study/pilot-analysis
 ```
 
-回收后将对应编号子目录中的 scores.csv、structures.csv 换成评委填写的原表，保留 ZIP 和签收原件。若某评委完全缺席，可保留两份表头、删掉其未返回的空行，脚本会按计划补入“row not returned”。部分缺项由评委或操作员在 missing_reason 写明原因。观察者材料和操作员密钥必须是不同目录；给评委的 ZIP 不含另一位评委的表。pack、summarize 都在新目录产生结果，输入无效返回非零。
+After collection, replace scores.csv and structures.csv in each numbered subdirectory with that reviewer’s returned sheets. Retain the original ZIPs and the sheets as received. For a wholly absent reviewer, you may keep both headers and remove their unreturned empty rows. The script fills planned slots with “row not returned”. Reviewers or the operator explain partial missingness in missing_reason. Keep reviewer material physically separate from the operator key. A reviewer ZIP contains only that reviewer’s sheets. Both pack and summarize produce a new directory and exit nonzero for invalid inputs.
 
-## 还原计算
+## Reproduce the calculation
 
-- 主指标只使用四项均有效的设备行，每项 1–5 分，等权平均。comparisons.csv 逐行对应同一题、批次、评委、设备的两件编号、双方分数及差值。先在同一评委内平均可用设备差，再在同批等权平均评委，再在同题等权平均可用批次，最后各题等权。并列记 0。报告列出计划行数、有效配对数、每题每批结果与留一题结果。一题完全无配对时，总体 equal_task_mean 为 null，可用题均值另列。四道题只做描述性比较。
-- ratings-joined.csv 将原始题目、批次、方法、设备、评委、缺失原因和分项原样连接到质量分。failed 件保留空分；单独的 lower_quality 分析将其整件评分置 1。基础设施缺失和普通缺评分仍缺失。失败率、阶段超时、总分钟、token 已知和未知计数另报，A/B 各自承担完整原生首稿。
-- 人工设计感采用独立的直接问题，允许 unsure，须附置信度，按方法和设备列票数。任务完成与无障碍阻断分别计数，表内分列视觉、实操、键盘或语义证据。设备行和截图都不能充当独立作品；原始票数不作显著性结论。
-- 结构先分同题跨批和异产品同批，仅在同一方法内比较。评委先完成单件评分。necessary（必要组件或任务）与 brand（既有品牌一致性）单列；avoidable / (avoidable + distinct) 表示可判断且未被排除的比较中，无理由结构重复的票数占比。两类比较分开报告。所有原始意见和缺失原因在 structure-joined.csv 中保留。
-- 合成测试在临时目录显式选 synthetic，评分入口检查标记，输出名为 SYNTHETIC-summary.json。单元测试覆盖缺失评分、失败与基础设施缺失的不同下界、并列、预算超限、配对、留一题、按 seed 重放、编号错配和盲化元数据。正式报告用真实评委回收表；当前没有三组质量排名。
+- Primary quality uses only device rows with all four valid scores, each on the 1–5 scale and equally weighted. For each matched task, batch, reviewer and device, comparisons.csv records both work IDs, scores and their difference. First average available device differences within a reviewer, then weight reviewers equally within batch, available batches equally within task, and tasks equally overall. Ties are zero. The report gives planned rows, observed pairs, each task/batch estimate and leave-one-task-out results. If any task has no pairs, overall equal_task_mean is null and the mean for observed tasks is reported separately. Comparisons across these four tasks are descriptive.
+- ratings-joined.csv links the original task, batch, arm, device, reviewer, missing reason and component scores to the quality score. Scores stay missing for failed deliveries. The separate lower_quality analysis assigns each such work 1. Infrastructure gaps and ordinary missing scores remain unknown. Report the delivery failure rate, stage overruns, total minutes and known/unknown token counts separately. Charge the full native draft to A and B individually.
+- Ask the direct human-design-impression question separately, permit unsure and require confidence. Tally votes by arm and device. Count task completion and accessibility blockers separately. Keep visual, hands-on and keyboard/semantic evidence in separate columns. Device rows and captures are repeated measures of a work. Raw vote counts do not establish statistical significance.
+- Compare structure within a method. Separate within-task pairs across batches from different products in the same batch. Reviewers score the individual works first. Report necessary (essential task/component) and brand (established brand consistency) separately. Among eligible judgments, avoidable / (avoidable + distinct) gives the proportion reporting repeated structure without a content-based reason. Report both pair types separately. structure-joined.csv retains original observations and missing reasons.
+- Synthetic tests explicitly set synthetic in a temporary directory. The scoring entry point checks the marker and emits SYNTHETIC-summary.json. Tests cover missing scores, distinct lower-bound treatment of failed deliveries and infrastructure gaps, ties, budget overruns, pairing, leave-one-task-out, replay by seed, ID mismatches and blinding metadata. Real reports require returned reviewer sheets. There is currently no real three-arm quality ranking.

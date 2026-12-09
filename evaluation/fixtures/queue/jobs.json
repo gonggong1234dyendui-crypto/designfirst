@@ -1,5 +1,20 @@
 [
-  {"id":"R-14","item":"夹式读书灯","condition":"开关偶有卡顿","state":"待交接"},
-  {"id":"R-19","item":"折叠式标本携带盒（带两枚备用铰链）","condition":"左侧插销松动","state":"待交接"},
-  {"id":"R-21","item":"木尺","condition":"刻度边缘待补漆","state":"待交接"}
+  {
+    "id": "R-14",
+    "item": "Clip-on reading lamp",
+    "condition": "Switch sticks occasionally",
+    "state": "Awaiting handoff"
+  },
+  {
+    "id": "R-19",
+    "item": "Folding specimen carrying case (with two spare hinges)",
+    "condition": "Loose left latch",
+    "state": "Awaiting handoff"
+  },
+  {
+    "id": "R-21",
+    "item": "Wooden ruler",
+    "condition": "Paint needs touching up along the graduated edge",
+    "state": "Awaiting handoff"
+  }
 ]

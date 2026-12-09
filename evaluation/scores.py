@@ -140,7 +140,9 @@ def summarize(folder, judges, out):
     require((judges / "SYNTHETIC.txt").is_file() == synthetic, "synthetic provenance mismatch")
     require(not out.resolve().is_relative_to(judges.resolve()), "judge materials cannot contain a decoded report")
     raw, structures = join_ratings(judges, data, ledger)
-    results = {"purpose": "合成测试数据，仅验证管道" if synthetic else "observations",
+    synthetic_purpose = ("合成测试数据，仅验证管道" if data["config"]["designfirst"] == "0.1.0"
+                         else "Synthetic test data for pipeline testing only.")
+    results = {"purpose": synthetic_purpose if synthetic else "observations",
                "phase": data["phase"], "environment": data["config"]["environment"],
                "cost_and_delivery": {}, "outcomes_by_arm": {}, "structure": {}, "comparisons": {}}
     for arm in "ABC":

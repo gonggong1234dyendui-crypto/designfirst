@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from queue import Empty, Queue
+import re
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,25 @@ def read_events(stream, queue):
         queue.put(None)
 
 
-def probe(project, invoke):
+PROMPTS = {
+    "en": ("Use $designfirst. Only check skill loading and the scope of a small repair. "
+           "Do not edit files or call tools. Identify the specific transit example in the skill "
+           "that explains discarding a layout direction. Give one repeatable check for fixing "
+           "only a long reservation button on a narrow screen. Answer in English in two sentences."),
+    "zh-CN": ("使用 $designfirst。本次只核对技能加载和小改动的适用范围，不修改文件，不调用工具。"
+              "从你加载的技能正文中找出用来说明放弃一个排版方向的具体交通场景。"
+              "再为只修窄屏预约长按钮举一个可回归的检查。用中文，两句话。"),
+}
+
+
+def identifies_example(response, lang):
+    if lang == "zh-CN":
+        return "换乘" in response and any(s in response for s in ("班车", "车次", "哪一班", "班次"))
+    return bool(re.search(r"\b(?:transfers?|connections?|interchanges?)\b", response, re.I)
+                and re.search(r"\b(?:bus(?:es)?|departures?|trains?|trams?|trips?|routes?)\b", response, re.I))
+
+
+def run_session(project, prompt=None):
     exe = shutil.which("codex")
     if not exe:
         raise ValueError("codex executable unavailable")
@@ -67,7 +86,7 @@ def probe(project, invoke):
         return reply["result"]
 
     try:
-        request("initialize", {"clientInfo": {"name": "designfirst_test", "version": "0.1.0"}})
+        request("initialize", {"clientInfo": {"name": "designfirst_test", "version": "0.1.1"}})
         send({"method": "initialized"})
         inventory = request("skills/list", {"cwds": [str(project)], "forceReload": True})
         matches = [s for row in inventory["data"] for s in row["skills"]
@@ -76,14 +95,11 @@ def probe(project, invoke):
             raise ValueError("project skill not found at its installed path")
         selected = matches[0]
         print(f"DISCOVERED {selected['scope']} .agents/skills/designfirst/SKILL.md", flush=True)
-        if not invoke:
+        if prompt is None:
             return
         thread = request("thread/start", {"cwd": str(project), "ephemeral": True,
                                          "sandbox": "read-only", "approvalPolicy": "never"})
         thread_id = thread["thread"]["id"]
-        prompt = ("使用 $designfirst。本次只核对技能加载和小改动的适用范围，不修改文件，不调用工具。"
-                  "从你加载的技能正文中找出用来说明放弃一个排版方向的具体交通场景。"
-                  "再为只修窄屏预约长按钮举一个可回归的检查。用中文，两句话。")
         started = request("turn/start", {"threadId": thread_id, "input": [
             {"type": "text", "text": prompt},
             {"type": "skill", "name": selected["name"], "path": selected["path"]}]})
@@ -93,11 +109,7 @@ def probe(project, invoke):
         turn = event["params"]["turn"]
         if turn["status"] != "completed":
             raise RuntimeError(f"model turn {turn['status']}: {turn.get('error')}")
-        response = "\n".join(replies)
-        print(response, flush=True)
-        if "换乘" not in response or not any(word in response for word in ("班车", "车次", "哪一班", "班次")):
-            raise ValueError("response did not identify the distinguishing example; inspect manually")
-        print("INVOKED explicit skill input; entry-specific example returned.")
+        return "\n".join(replies)
     finally:
         proc.stdin.close()
         try:
@@ -107,13 +119,23 @@ def probe(project, invoke):
             proc.wait(timeout=10)
 
 
+def probe(project, invoke, lang="en"):
+    response = run_session(project, PROMPTS[lang] if invoke else None)
+    if invoke:
+        print(response, flush=True)
+        if not identifies_example(response, lang):
+            raise ValueError("response did not identify the distinguishing example; inspect manually")
+        print("INVOKED explicit skill input; entry-specific example returned.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     parser.add_argument("--invoke", action="store_true", help="send one short prompt to the configured model")
+    parser.add_argument("--lang", choices=PROMPTS, default="en", help="language of the optional invocation")
     args = parser.parse_args()
     try:
-        probe(args.project, args.invoke)
+        probe(args.project, args.invoke, args.lang)
     except (OSError, ValueError, RuntimeError, KeyError) as error:
         print(error, file=sys.stderr)
         sys.exit(1)

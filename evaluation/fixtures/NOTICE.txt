@@ -1,3 +1,3 @@
-本目录内的简报、数据、署名、站点及单页快照均为本项目原创的虚构测试材料。
-允许复制、修改和再分发这些测试材料，包括与测试工具一起分发，保留本说明即可。
-此授权只涵盖本目录。没有外部字体、图像、站点数据或模型生成的实验结果。
+The briefs, data, bylines, sites and single-page snapshot in this directory are original, fictional test materials from this project.
+You may copy, modify and redistribute these materials, including with testing tools, as long as you retain this notice.
+This permission covers this directory only. It contains no external fonts, images, site data or model-generated experimental results.

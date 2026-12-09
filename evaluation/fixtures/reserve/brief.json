@@ -1,8 +1,14 @@
 {
-  "title": "借阅单按钮",
-  "brief": "从 snapshot/index.html 的逐字节副本开始。只修复长按钮在窄屏的回流和键盘焦点可见性。保留原有文案、预约与撤销行为及周围布局。",
-  "assets": ["snapshot/index.html"],
-  "endpoint": "Tab 到预约按钮，按 Enter，核对预约状态。再次按 Enter 撤销，确认焦点仍在按钮且可见。",
-  "states": {"desktop": "保留原有未预约布局。", "mobile": "键盘预约后显示撤销动作与焦点。", "reflow": "320 像素宽度，未预约长按钮获得焦点。"},
-  "boundary": "同时在 320 和 360 像素测长文字、按钮边缘及焦点。不得更改预约状态逻辑。"
+  "title": "Reading-room reservation button",
+  "brief": "Begin with a byte-for-byte copy of snapshot/index.html. Fix only the long button’s narrow-screen reflow and the visibility of keyboard focus. Preserve the original copy, reserve/cancel behaviour and surrounding layout.",
+  "assets": [
+    "snapshot/index.html"
+  ],
+  "endpoint": "Tab to the reservation button, press Enter, and check the reservation status. Press Enter again to cancel. Confirm that focus stays on the button and remains visible.",
+  "states": {
+    "desktop": "Preserve the original layout before any reservation.",
+    "mobile": "After reserving with the keyboard, show the cancel action and focus.",
+    "reflow": "At a width of 320 pixels, focus the long button before making a reservation."
+  },
+  "boundary": "At widths of 320 and 360 pixels, check the long label, button edges and focus. Preserve the reservation state logic."
 }

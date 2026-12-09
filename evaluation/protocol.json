@@ -1,6 +1,7 @@
 {
   "schema": 1,
-  "designfirst": "0.1.0",
+  "designfirst": "0.1.1",
+  "locale": "en",
   "unslop": "heydamir/unslop@620163eedb3529d9cd23a3994ed8d287d06f760d",
   "tasks": ["reader", "queue", "gauges", "reserve"],
   "pilot_task": "reader",
