@@ -1,21 +1,21 @@
-# 两个可以直接打开的离线夹具
+# Two offline fixtures you can open directly
 
-这里的英文词条、工单、标记、代码与样式为本项目原创测试材料。完整路径从新手册的一组长短词条开始，精简路径从已有工单的焦点溢出开始。夹具仅供维护者复现，Skill 安装包不携带示例站点。
+The English field-guide entries, work order, markup, code and styles are original test materials. The full workflow starts with field-guide entries of different lengths. The compact workflow starts with a clipped focus indicator on an existing work order. These fixtures ship with the maintainer source so the checks can be reproduced. The skill installer contains the guidance and tools used on an actual project.
 
-## 手工试一遍
+## Try the paths manually
 
-1. 用浏览器打开 `notes/study.html`。在地址尾部分别加入 `?layout=spread` 与 `?layout=rows`。保持三条词条相同，从 1440 CSS 像素缩到 680，比较长标题与释义之间的关系。
-2. 打开 `notes/index.html`。在 390 × 844 视口按 Tab 到搜索框，输入 `SEDIMENT`，再按两次 Tab 到 `Field mark`。按 Enter 展开应看到以 `A smooth, pale band` 开头的观察，再按一次可收起并保留搜索词。追加 `xyz`，应显示空结果。点 `Clear` 恢复三条词条并回到输入框。320 像素宽时检查文字回流与页面横向滚动。
-3. 在 320 × 700 打开 `transfer/index.html`，按 Tab 看长按钮的右侧与焦点环，再用相同视口打开 `transfer/fixed.html` 重试。提交应显示 `Transfer confirmed.`，Tab 到 `Reset` 并按 Enter 可清空结果。复查 360、390 和 1440 像素宽。修复入口沿用同一份 `work-order.js` 和基础样式，仅加载局部 `repair.css`。
+1. Open `notes/study.html` in a browser. Append `?layout=spread` and then `?layout=rows` to the address. Keep the same three entries. Narrow the viewport from 1440 to 680 CSS pixels and compare the relationship between the long term and its definition.
+2. Open `notes/index.html` at 390 × 844. Press Tab to reach the search field, enter `SEDIMENT`, then press Tab twice to reach `Field mark`. Enter opens a field observation beginning “A smooth, pale band”. Press Enter again to close it and retain the search term. Return to the search field and append `xyz` to reach the empty state. Click `Clear` to restore the three entries and return focus to the field. At 320 pixels wide, inspect text reflow and check for horizontal page scrolling.
+3. At 320 × 700, open `transfer/index.html`. Tab to the long button and inspect its right edge and focus ring. Open `transfer/fixed.html` at the same viewport and try it again. Submitting should show `Transfer confirmed.` Tab to `Reset` and press Enter to clear the status. Repeat at widths of 360, 390 and 1440 pixels. The repair retains the same `work-order.js` and base styles and adds the local `repair.css`.
 
-## 用浏览器重放
+## Replay in a browser
 
-从源码根目录运行。自动化使用 Node 22.4+ 自带的 WebSocket 客户端和一份已经安装、支持 CDP 的 Edge、Chromium 或 Chrome。实测版本见本地观察报告。手工操作仅需浏览器。
+Run from the maintainer source root. The replay uses the WebSocket client built into Node 22.4+ and an already-installed version of Edge, Chromium or Chrome that supports CDP. See the [verification record](../TESTING.md) for the tested configuration. Manual checks need only a browser.
 
 ```sh
 node smoke/replay.mjs
 ```
 
-`--study` 单跑两套原型和组件基线。`--browser "浏览器可执行文件的绝对路径"` 可指定已有浏览器。`--out "证据父目录"` 可更换输出位置。每次在父目录独立创建 `run-*`。启动器为本次运行单独创建空白浏览器配置，使用 `file://` 页面和系统分配的回环调试端口，结束时关闭这次连接的浏览器。默认输出到 `local-evidence/smoke/`，浏览器和记录工具可以离线运行。
+Use `--study` to exercise just the two prototypes and the component baseline. Use `--browser "absolute path to browser executable"` to select an installed browser, or `--out "evidence parent directory"` to choose an output parent. Each run creates its own `run-*` directory in that parent. The launcher uses a fresh browser profile, `file://` pages and an OS-assigned loopback debugging port. It closes the browser it launched. The default output parent is `local-evidence/smoke/`. The browser and record tools can operate offline.
 
-`results.json` 列出输入方式、CSS 视口、量测值、完成的断言、失败位置及截图名。浏览器无法启动或断言失败时进程返回非零。首次运行没有可用浏览器时，可以按上面的步骤使用已有设备核验，并记录具体做到的动作。重放程序只保存截图，需要观察者打开 PNG，另记所见。本测试涵盖真实浏览器的原生页面和已升级的 Web Component。物理手机输入、读屏语音、其他浏览器引擎与第三方框架需要在对应环境另测。
+`results.json` records the input methods exercised, CSS viewports, measurements, completed assertions, failure location and screenshot names. A browser startup error or failed assertion exits nonzero. If an appropriate browser is unavailable, use the manual steps on an available device and record which actions were possible. Replay captures pixels. An observer must open the PNGs and separately record what they saw. The two tested entries are a native page and an upgraded Web Component running in a real browser. Physical mobile input, screen-reader speech, other browser engines and third-party frameworks require their own environments.
