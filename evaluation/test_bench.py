@@ -1,9 +1,14 @@
 """Offline synthetic pipeline tests. Never invoke generation, a model, or a browser."""
 import csv
+from decimal import Decimal
+import json
+import os
 from pathlib import Path
+import re
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import zlib
 import zipfile
 
@@ -22,11 +27,13 @@ def fake_png(size):
 
 
 class Benchmark(unittest.TestCase):
+    protocol = b.HERE / "protocol.json"
+
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(dir=b.HERE)
+        self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.config = b.read_json(b.HERE / "protocol.json")
+        self.config = b.read_json(self.protocol)
 
     def plan(self, phase="pilot", target="operator", seed=4291):
         folder = self.root / target
@@ -61,6 +68,8 @@ class Benchmark(unittest.TestCase):
 
     def grade(self, path, data, receipts, missing=None):
         ledger = {r["id"]: r for r in receipts}
+        evidence = "Synthetic test data"
+        missing_reason = "Synthetic missing observation"
         for j in data["config"]["judges"]:
             sheet = path / j / "scores.csv"
             rows = b.read_csv(sheet, b.SHEET)
@@ -70,10 +79,10 @@ class Benchmark(unittest.TestCase):
                     for k in b.SCORES:
                         r[k] = "4"
                     r.update(human_impression="unsure", confidence="2", task_outcome="complete",
-                             access_barrier="none_observed", visual_evidence="合成测试数据",
-                             interaction_evidence="合成测试数据", access_evidence="合成测试数据")
+                             access_barrier="none_observed", visual_evidence=evidence,
+                             interaction_evidence=evidence, access_evidence=evidence)
                 else:
-                    r.update(missing_reason="合成测试数据：模拟缺失")
+                    r.update(missing_reason=missing_reason)
             b.write_csv(sheet, b.SHEET, rows)
 
     def test_smoke_pilot_and_shadow_free_clone(self):
@@ -84,7 +93,7 @@ class Benchmark(unittest.TestCase):
         (project / "nested").mkdir()
         (project / "nested" / "blob").write_bytes(bytes(range(256)))
         summary = self.root / "neutral.txt"
-        summary.write_bytes("合成测试数据。\r\n".encode("utf-8"))
+        summary.write_bytes("Synthetic test data · résumé.\r\n".encode("utf-8"))
         out = self.root / "copies"
         b.fork_draft(project, summary, out)
         for arm in "AB":
@@ -135,10 +144,18 @@ class Benchmark(unittest.TestCase):
             elif f.is_file():
                 text_parts.append(f.read_bytes())
         all_bytes = b"\n".join(text_parts).lower()
-        for marker in (b"unslop", b"codex", b"designfirst", b"private", b"tEXt".lower(),
+        for marker in (b"unslop", b"codex", b"designfirst", b"private",
                        b"operator", b"receipts", b"model", b'"arm"', b"sha256", b"summary.txt"):
             self.assertNotIn(marker, all_bytes)
-        self.assertNotRegex(all_bytes, rb"(?<![a-z0-9])[abc](?![a-z0-9])")
+        if plan["config"]["designfirst"] == "0.1.0":
+            self.assertNotIn(b"tEXt".lower(), all_bytes)
+            self.assertNotRegex(all_bytes, rb"(?<![a-z0-9])[abc](?![a-z0-9])")
+        else:
+            # English prose contains the article "a" and the noun "text". The
+            # PNG chunk check above still rejects tEXt, even without a payload.
+            self.assertNotRegex(all_bytes, rb"(?<![a-z0-9])[bc](?![a-z0-9])")
+            self.assertNotRegex(all_bytes, rb"\b(?:arm|group|condition|method)\s+['\"]?[abc]\b")
+            self.assertNotRegex(all_bytes, rb'(?m)^\s*"?a"?\s*$')
         with self.assertRaises(ValueError):
             b.prepare_judges(folder, folder / "judges")
         with self.assertRaises(ValueError):
@@ -151,7 +168,9 @@ class Benchmark(unittest.TestCase):
         self.grade(out, plan, receipts, missing=("C", "01", "mobile"))
         dest = self.root / "analysis"
         result = scores.summarize(folder, out, dest)
-        self.assertEqual(result["purpose"], "合成测试数据，仅验证管道")
+        expected = ("合成测试数据，仅验证管道" if plan["config"]["designfirst"] == "0.1.0"
+                    else "Synthetic test data for pipeline testing only.")
+        self.assertEqual(result["purpose"], expected)
         self.assertFalse((dest/"summary.json").exists())
         self.assertEqual(result["comparisons"]["C-A_quality"]["equal_task_mean"], 0)
         self.assertEqual(result["comparisons"]["C-A_quality"]["tied_task_batches"], 1)
@@ -197,7 +216,7 @@ class Benchmark(unittest.TestCase):
         self.grade(out, plan, receipts)
         sheet = out / "01" / "scores.csv"
         rows = b.read_csv(sheet, b.SHEET)
-        rows[0].update(task_outcome="unknown", missing_reason="合成测试数据")
+        rows[0].update(task_outcome="unknown", missing_reason="Synthetic test data")
         b.write_csv(sheet, b.SHEET, rows)
         with self.assertRaisesRegex(ValueError, "needs a task trial"):
             scores.summarize(folder, out, self.root / "wrong")
@@ -208,7 +227,7 @@ class Benchmark(unittest.TestCase):
 
     def test_changed_assignment_and_partial_capture(self):
         folder, plan, receipts, out = self.stage()
-        receipts[0]["reflow_missing"] = "合成测试数据，模拟截图工具故障"
+        receipts[0]["reflow_missing"] = "Synthetic capture failure"
         b.write_csv(folder / "receipts.csv", b.LEDGER, receipts)
         report = self.root / "partial"
         with self.assertRaisesRegex(ValueError, "both capture"):
@@ -235,6 +254,80 @@ class Benchmark(unittest.TestCase):
         self.assertEqual(result["by_task"], {"one":0, "two":-2})
         self.assertEqual(result["equal_task_mean"], -1)
         self.assertEqual(result["leave_one_task_out"], {"one":-2, "two":0})
+
+
+# With the original release supplied, run the same nine cases on its actual
+# inputs as well. Always test current studies standalone and offline.
+if os.environ.get("DESIGNFIRST_V010_SOURCE"):
+    class LegacyBenchmark(Benchmark):
+        protocol = Path(os.environ["DESIGNFIRST_V010_SOURCE"]) / "evaluation/protocol.json"
+
+
+class EnglishRelease(unittest.TestCase):
+    def test_task_data_and_worked_endpoints(self):
+        source = b.FIXTURES
+        copy = b.read_json(source / "reader/copy.json")
+        self.assertEqual(copy["date"], "2046-09-18")
+        self.assertIn("TIDELOG2046NORTHCHANNEL", copy["headline"])
+        self.assertEqual(len(copy["sections"]), 3)
+        title, paragraph = copy["sections"][-1]
+        self.assertEqual(title, "Return trip")
+        self.assertIn("1.72", paragraph)
+        items = b.read_json(source / "queue/jobs.json")
+        self.assertEqual([item["id"] for item in items], ["R-14", "R-19", "R-21"])
+        self.assertEqual(len({item["state"] for item in items}), 1)
+        readings = b.read_csv(source / "gauges/gauges.csv", ["reach", "station", "day1_m", "day2_m"])
+        self.assertEqual([(r["day1_m"], r["day2_m"]) for r in readings], [
+            ("1.45", "1.13"), ("0.80", "0.66"), ("", "0.59"),
+            ("1.73", "1.78"), ("0.00", "0.06"), ("1.24", "")])
+        drops = [(Decimal(r["day1_m"]) - Decimal(r["day2_m"]), r["station"]) for r in readings
+                 if r["reach"] == "West" and r["day1_m"] and r["day2_m"]]
+        self.assertEqual(max(drops), (Decimal("0.32"), "Stone Bridge"))
+
+    def test_legacy_inputs_are_optional_and_version_bound(self):
+        current = b.read_json(b.HERE / "protocol.json")
+        with patch.dict(os.environ, {"DESIGNFIRST_V010_SOURCE": ""}):
+            self.assertEqual(b.lock_inputs(current), b.read_json(b.HERE / "fixture_hashes.json"))
+            with self.assertRaisesRegex(ValueError, "DESIGNFIRST_V010_SOURCE"):
+                b.lock_inputs(current | {"designfirst": "0.1.0"})
+        with patch.dict(os.environ, {"DESIGNFIRST_V010_SOURCE": str(b.HERE.parent)}):
+            with self.assertRaisesRegex(ValueError, "archive mismatch"):
+                b.lock_inputs(current | {"designfirst": "0.1.0"})
+        with self.assertRaisesRegex(ValueError, "version"):
+            b.lock_inputs(current | {"designfirst": "0.1.2"})
+        with self.assertRaisesRegex(ValueError, "English study corpus"):
+            b.lock_inputs(current | {"locale": "unknown"})
+
+    def test_english_blind_cards_use_the_locked_briefs(self):
+        config = b.read_json(b.HERE / "protocol.json")
+        config.update(batches=1, judges=["01"])
+        with tempfile.TemporaryDirectory() as temp:
+            folder, observers = Path(temp) / "key", Path(temp) / "judges"
+            data = b.plan_batch(config, "formal", 1042, folder, synthetic=True)
+            rows = b.read_csv(folder / "receipts.csv", b.LEDGER)
+            for row in rows:
+                row.update(status="infrastructure", reason="synthetic", draft_minutes="0", revision_minutes="0")
+            b.write_csv(folder / "receipts.csv", b.LEDGER, rows)
+            b.prepare_judges(folder, observers)
+            cards = b.read_json(observers / "01/tasks.json")
+            self.assertEqual(len(cards), 12)
+            by_id = {r["id"]: r["task"] for r in data["rows"]}
+            for card in cards:
+                source = b.FIXTURES / by_id[card["id"]]
+                brief = b.read_json(source / "brief.json")
+                self.assertEqual(set(brief["states"]), set(b.VIEWS))
+                for field in ("title", "endpoint", "states", "boundary"):
+                    self.assertEqual(card[field], brief[field])
+                for path in brief["assets"]:
+                    self.assertTrue((source / path).is_file())
+                    self.assertNotIn(path, json.dumps(card, ensure_ascii=False))
+                self.assertNotEqual(card["brief"], brief["brief"])
+            self.assertEqual((observers / "guide.txt").read_bytes(), (b.HERE / "judge-guide.txt").read_bytes())
+            self.assertIn("Synthetic test data", (observers / "SYNTHETIC.txt").read_text("utf-8"))
+            data["fixture_hashes"]["reader/copy.json"] = "0" * 64
+            b.write_json(folder / "plan.json", data)
+            with self.assertRaisesRegex(ValueError, "asset lock"):
+                b.load_plan(folder)
 
 
 if __name__ == "__main__":

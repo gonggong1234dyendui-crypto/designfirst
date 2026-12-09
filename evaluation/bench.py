@@ -113,12 +113,30 @@ def fork_draft(project, summary, out):
                    "shared_summary_sha256": hashed_summary, "files": files})
 
 
+def study_inputs(config):
+    if config["designfirst"] == "0.1.1":
+        require(config.get("locale", "en") == "en", "expected the English study corpus")
+        return HERE
+    # Historical IDs bind the original bytes. Read only data from the released
+    # archive and never import or execute code from the supplied directory.
+    source = os.environ.get("DESIGNFIRST_V010_SOURCE")
+    require(source, "v0.1.0 replay requires DESIGNFIRST_V010_SOURCE pointing to the extracted v0.1.0 source root")
+    old = Path(source) / "evaluation"
+    for name, expected in (
+        ("fixture_hashes.json", "62d730f16480d46440d193a2c08417c26e145bf3c04b70b14291c2aa2352ba8b"),
+        ("judge-guide.txt", "0cd882d4fd95d8230d961b83c12fe919b9da399c1e0c7cbdbe5ac49fd3e5b34f"),
+    ):
+        require(digest((old / name).read_bytes()) == expected, f"v0.1.0 archive mismatch: {name}")
+    return old
+
+
 def lock_inputs(config):
-    actual = relative_files(FIXTURES)
-    require(actual == read_json(HERE / "fixture_hashes.json"), "fixture checksum mismatch")
-    require(config["schema"] == 1 and config["designfirst"] == "0.1.0" and
+    require(config["schema"] == 1 and config["designfirst"] in ("0.1.0", "0.1.1") and
             config["unslop"] == "heydamir/unslop@620163eedb3529d9cd23a3994ed8d287d06f760d",
             "unexpected method version")
+    source = study_inputs(config)
+    actual = relative_files(source / "fixtures")
+    require(actual == read_json(source / "fixture_hashes.json"), "fixture checksum mismatch")
     for key in ("tasks", "judges"):
         seq = config[key]
         require(isinstance(seq, list) and seq and len(set(seq)) == len(seq), f"invalid {key}")
@@ -273,6 +291,16 @@ def pair_ids(data):
 def prepare_judges(folder, out):
     data = load_plan(folder)
     ledger = receipts(folder, data)
+    historical = data["config"]["designfirst"] == "0.1.0"
+    source = study_inputs(data["config"])
+    # These original substitutions are part of archived judge ZIP bytes.
+    substitutions = (
+        [("copy.json", "约定的原文"), ("jobs.json", "约定的物品清单"),
+         ("gauges.csv", "约定的观测数据"), ("snapshot/index.html 的逐字节副本", "原有借阅页")]
+        if historical else
+        [("copy.json", "the supplied article"), ("jobs.json", "the supplied inventory"),
+         ("gauges.csv", "the supplied readings"), ("a byte-for-byte copy of snapshot/index.html", "the original loan page")]
+    )
     require(not out.resolve().is_relative_to(folder.resolve()) and
             not folder.resolve().is_relative_to(out.resolve()), "keep key and judge output physically separate")
     with new_folder(out) as target:
@@ -281,7 +309,7 @@ def prepare_judges(folder, out):
         briefs = {}
         for slot in sorted(data["rows"], key=lambda s: s["id"]):
             code = slot["id"]
-            brief = read_json(FIXTURES / slot["task"] / "brief.json")
+            brief = read_json(source / "fixtures" / slot["task"] / "brief.json")
             briefs[code] = brief
             if ledger[code]["status"] != "ready":
                 continue
@@ -301,10 +329,8 @@ def prepare_judges(folder, out):
                           endpoint=briefs[i]["endpoint"], states=briefs[i]["states"],
                           boundary=briefs[i]["boundary"], available=ledger[i]["status"] == "ready",
                           views=[v for v in VIEWS if (shots / i / (v + ".png")).is_file()]) for i in seq]
-            # Judge copy describes the task; replace private implementation filenames with neutral copy.
             for card in cards:
-                for old, new in [("copy.json", "约定的原文"), ("jobs.json", "约定的物品清单"),
-                                 ("gauges.csv", "约定的观测数据"), ("snapshot/index.html 的逐字节副本", "原有借阅页")]:
+                for old, new in substitutions:
                     card["brief"] = card["brief"].replace(old, new)
             write_json(base / "tasks.json", cards)
             write_csv(base / "scores.csv", SHEET,
@@ -313,9 +339,10 @@ def prepare_judges(folder, out):
             ordered = [p if int(stable(data["seed"], ["left", judge], p), 16) % 2 else p[::-1] for p in pairs]
             write_csv(base / "structures.csv", PAIR_SHEET,
                       (dict(first=a, second=b, judge=judge) for a, b in ordered))
-        shutil.copyfile(HERE / "judge-guide.txt", target / "guide.txt")
+        shutil.copyfile(source / "judge-guide.txt", target / "guide.txt")
         if data["synthetic"]:
-            (target / "SYNTHETIC.txt").write_text("合成测试数据，仅供管道测试。\n", encoding="utf-8")
+            notice = "合成测试数据，仅供管道测试。" if historical else "Synthetic test data for pipeline testing only."
+            (target / "SYNTHETIC.txt").write_text(notice + "\n", encoding="utf-8")
         for judge in data["config"]["judges"]:
             common = [target / "guide.txt", *shots.rglob("*.png")]
             if data["synthetic"]:
