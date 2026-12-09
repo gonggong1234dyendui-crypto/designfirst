@@ -1,9 +1,9 @@
-# 三个教学片段
+# Three product examples
 
-以下为原创假设场景。例中的形式只在对应简报下成立。
+These original teaching examples describe hypothetical situations. Each layout choice applies to its own brief.
 
-**口述史阅读页，从一句引文起手。** 代表内容是“过了木桥，得等敲钟的人过来才能知道今天从哪儿进站。”读者要找到这句话的说话人。把同一句话与署名放入页边栏版和段内版。假设在中宽屏把署名加长以后，旁栏署名下移到下一条证言旁，段内署名仍贴着原话。放弃旁栏；正文行长可以随栈调整，署名与证言的从属关系必须保留。验收时用两个相邻引文和最长署名重新定位说话人。
+**An oral history reading page, starting with one quotation.** The representative passage reads, “Once we crossed the wooden bridge, we had to wait for the bell ringer to tell us which way to enter the station that day.” The reader needs to find who said it. Place the same quotation and attribution in a margin layout and an inline layout. Suppose that at an intermediate width, a longer attribution in the margin shifts down beside the next account, while the inline attribution stays with the original words. Drop the margin layout. The body line length can vary with the stack. The attribution must stay associated with the right account. As an acceptance check, find the speaker again using two adjacent quotations and the longest attribution.
 
-**器材库存，从两行近似值起手。** 教学数据为接口相同、长度不同的两根连接线，其中一根没有在库数量。管理员需要逐行对照是否可领。沿用项目原有的表头、左对齐名称和数量列，明确显示“未盘点”；采用大家熟悉的表格。已有系统规定必须保留行选择与列排序，只做两行的关键切片。改窄时核对名称换行后仍能定位自己的数量；排序后按原编号选择同一件器材。
+**An equipment inventory, starting with two similar rows.** The sample data consists of two cables with matching connectors but different lengths. The stock count is missing for one. The inventory manager needs to compare the rows to see which can be issued. Use a familiar table with the project's existing column headers, left-aligned names, and quantity column. Explicitly display “Not counted” for the missing count. The existing system requires row selection and column sorting, so build just the critical two-row slice. Narrow the view and check that a wrapped name can still be matched to its own quantity. After sorting, select the same item by its original ID.
 
-**音频标注器，从一次取消操作起手。** 编辑者用键盘标记结束点，能返回列表继续播放。把同一条录音分别放进覆盖播放器的编辑层和行内编辑区。假设前者收起时焦点跳到列表顶，后者保留原行但错误消息被播放器挤出首屏。选覆盖层并修订关闭时的焦点恢复；用真实按钮测试进入、清空时间、得到就近错误、改正和关闭。若现有组件无法恢复到发起按钮，重新比较两种方式，再更新交接。
+**An audio annotation tool, starting with cancel.** An editor uses the keyboard to mark an endpoint, then needs to return to the list and continue playback. Put the same recording in an editing overlay covering the player and an inline editor. Suppose that closing the overlay sends focus to the top of the list. The inline editor keeps the current row, but the player pushes the error message below the first viewport. Choose the overlay and revise where focus returns when it closes. Use real buttons to enter the editor, clear the time, see the error next to the field, correct it, and close the editor. If the existing component cannot restore focus to the button that opened it, compare the two approaches again and update the handoff.

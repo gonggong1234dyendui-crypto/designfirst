@@ -1,13 +1,13 @@
-# 原型与取舍
+# Prototypes and trade-offs
 
-先看内容中哪些东西必须一起读、用户在何处停下来作决定。选能暴露这个关系的最小面积。记录“要试的关系、会让我放弃的现象”，保留一句理由即可。让用户看得到结果，无需索取或保存内部推理过程。
+Start by finding what has to be read together and where the user pauses to make a decision. Choose the smallest part of the interface that can reveal that relationship. State the relationship you want to test and the observation that would make you abandon it. A sentence of rationale is enough. Show the user the result. There is no need to request or store internal reasoning.
 
-阅读顺序可以在接近目标屏幕比例的画板或静态 HTML 中试。遇到拖动、选择、校验、弹层或编辑，做一个包含入口、操作和返回位置的可操作切片。现有设计工具的可查看画板同样适用。草图放本轮试验目录；先摆实际内容，避免默认组件的外形提前决定布局。品牌和成熟组件已满足任务时可直接借用。
+You can try the reading order on an artboard with proportions close to the target screen, or in static HTML. For dragging, selection, validation, an overlay, or editing, make a slice the user can operate, including where they start, the action, and where they return. A viewable artboard in an existing design tool is also suitable. Keep sketches in this run's experiment directory. Place the actual content first so default component shapes do not preempt the layout decision. You can reuse the brand treatment and established components directly when they already serve the task.
 
-两种方案都放同样的文本、图片和缺失状态。给其中一个改变分组、阅读方向、导航、状态的位置或主要空间分配。若差别仅在色彩或外观，合并成一个，再寻找真正影响任务的分歧。对于已经指定的构图，优先检验它最可能失效的地方。
+Give both directions the same text, images, and missing-data states. In one, change the grouping, reading direction, navigation, placement of states, or allocation of the main space. If the only difference is color or surface treatment, combine them into one direction and look for a difference that actually affects the task. If the composition has already been specified, test the point most likely to fail first.
 
-只改变一项条件即可作比较。比如删掉唯一的异常记录后，用户还找得到下一步吗？在最宽与最窄之间，哪一条说明先远离它解释的控件？每次写清“什么条件下、哪两件东西、发生什么”，再决定改哪里。推荐哪种方向取决于这个观察。视觉设计可以熟悉也可以鲜明，能把信息和动作放对位置最重要。
+Varying one condition is enough for a comparison. If the only exceptional record is removed, for example, can the user still find the next step? At sizes between the widest and narrowest screens, which explanation first drifts away from its control? For each trial, identify the condition, the two elements involved, and what happened before deciding where to make a change. Base the recommendation on that observation. The visual design can be familiar or distinctive. What matters most is placing the information and action where they belong.
 
-用户需要选择时，把可见原型与同一条任务放在一起。例如：“在两个草图中找临时停靠点。第一张按线路读，第二张把今天的变更放在站名前。我推荐第二张，因为来查临时站的读者不用读完整条线路。你可以选第一张、第二张、给自己的组合，或说‘你定’。”这是教学措辞；按真实试验改写。定案时只保留影响工程实现的依据和可复查的验收动作。
+When the user has a choice to make, present the viewable prototypes with the same task. For example, “Find the temporary stop in both sketches. The first reads in route order. The second places today's change before the stop name. I recommend the second because someone looking for the temporary stop can find it without reading the entire route. You can choose the first, the second, suggest a combination, or say ‘you decide.’” Adapt this teaching example to the actual trial. When settling the direction, retain just the rationale that affects implementation and the acceptance actions someone can repeat.
 
-若图片本身承载必要产品信息，使用已许可的项目素材或获准的生成素材，记录来源。整屏生成图可以表达初步意图；成品证据要从实现中截取，文字可选取、表单可输入，图片里的控件不能替代真实交互。
+If an image carries information the product needs, use licensed project assets or approved generated assets and record their source. A generated image of a whole screen can communicate an initial idea. Capture evidence of the finished product from the implementation itself. Text must be selectable and forms must accept input. Controls depicted in an image cannot stand in for a real interaction.

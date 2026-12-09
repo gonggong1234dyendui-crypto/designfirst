@@ -1,19 +1,19 @@
-# 能力与证据
+# Capabilities and evidence
 
-在第一个关键切片上做几次便宜的动作即可完成探测。逐项记“成功动作或产物／未试／缺失原因及替代”。项目已有的浏览器和测试优先；核心流程可以离线完成。
+A few inexpensive actions on the first critical slice are enough to probe the environment. For each capability, record the successful action or artifact, mark it untried, or record why it is unavailable and what you can use instead. Prefer the project's existing browser and tests. The core workflow can run offline.
 
-| 能力 | 什么可以支持这项声明 |
+| Capability | What supports the claim |
 | --- | --- |
-| 打开本地产物 | 实际打开文件或项目预览，读到本轮有区别的标题或状态 |
-| 保存截图 | 从渲染中的页面截取目标状态，检查图像文件可读 |
-| 查阅像素 | 让具有图像输入的观察者打开该图，记录身份及画面中可复查的关系 |
-| 操作浏览器 | 实际从界面输入、触发和返回，检查终点及出错后的恢复 |
-| 语义和键盘 | 读取相关语义名称与角色，从指定起点按键，记录焦点顺序、可见性和回到哪里 |
-| 分离上下文 | 成功开启无继承的会话，只发任务、必要素材和去掉候选标签的产物，收到评审 |
-| 询问用户 | 需要选择时试一次普通聊天或实际可用的选择控件；有送达、回复分别记录。无人互动入口记录依据 |
+| Open a local artifact | Open the actual file or project preview and read a title or state that distinguishes this run. |
+| Save a screenshot | Capture the target state from the rendered page and check that the image file is readable. |
+| Inspect pixels | Have an observer who can see images open the screenshot. Identify the observer and a relationship in the image that someone else can check. |
+| Operate a browser | Enter data in the interface, trigger the action, and return to where you started. Check the endpoint and recovery after an error. |
+| Check semantics and keyboard behavior | Read the relevant accessible names and roles. Use keys from a specified starting point, recording focus order, visibility, and where focus returns. |
+| Obtain a review in a separate context | Successfully start a session with no inherited history. Send only the task, necessary assets, and artifacts with candidate labels removed. Receive a review. |
+| Ask the user | When a choice is needed, try once in ordinary chat or with an available choice control. Record delivery and a reply separately when each occurs. For an unattended entry point, record what establishes that input is unavailable. |
 
-每张证据记页面或文件、CSS 视口、状态、观察者和具体所见。交互记录设备环境、输入动作、预期与实际终点。优先验证最可能失败的窄屏、中间尺寸、长标签、缺值或错误状态。改前改后用同内容、同宽度及同触发动作。若重试，给产物新路径并更新对应引用，保留原已选原型。
+For each piece of visual evidence, record the page or file, CSS viewport, state, observer, and what they actually saw. For interactions, record the device environment, input actions, expected endpoint, and actual endpoint. Prioritize the narrow screen, intermediate size, long label, missing value, or error state most likely to fail. Use the same content, width, and triggering action before and after a fix. On a retry, give the new artifacts new paths, update their references, and preserve the originally selected prototype.
 
-能截图但没有像素观察者，写“已截图、未视觉查阅”，保留文件和人工打开方法。只有 DOM 或几何数据时，精确报告测到的角色、尺寸、焦点或状态。浏览器无法运行时交付可打开的原型、目标宽度、起始内容、操作和预期；继续做可行的结构、数据及行为测试。设备模拟只覆盖模拟条件。一次键盘检查或自动扫描只能说明覆盖的路径，不能据此出具全站 WCAG 结论。
+If you can capture a screenshot but have no observer who can inspect its pixels, record “captured, not visually reviewed.” Keep the file and instructions for opening it manually. If you have only DOM or geometry data, report exactly the roles, dimensions, focus, or states measured. If the browser cannot run, deliver an openable prototype, the target width, initial content, actions, and expected outcome. Continue any feasible structure, data, and behavior tests. Device emulation covers only the conditions emulated. A keyboard check or an automated scan supports conclusions about the path it covered. It cannot establish site-wide WCAG conformance.
 
-自行评审可以改进实现。额外评审的价值取决于它见过什么。写清“无设计历史的模型”“继承过历史的协作者”“同上下文自检”或“人工复核”。不要向盲评者提供作者理由、候选标签或自评分。没有独立会话就沿用自检并记下局限；同一模型的独立上下文仍属于模型意见。预算应包括原型、返工、评审和子任务。
+Self-review can improve the implementation. The value of another review depends on what the reviewer has seen. Identify a “model with no design history,” a “collaborator with inherited history,” a “self-check in the same context,” or a “human review” as appropriate. Keep the author's rationale, candidate labels, and self-scores away from blind reviewers. If a separate session is unavailable, continue with self-review and note its limits. A separate context using the same model still gives a model's opinion. Include prototyping, rework, reviews, and subtasks in the budget.
