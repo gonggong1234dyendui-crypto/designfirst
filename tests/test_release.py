@@ -41,7 +41,8 @@ class ReleaseTests(unittest.TestCase):
 
     def test_version_and_reference_must_match(self):
         files = release.skill_sources()
-        altered = files["SKILL.md"].replace(b'"0.1.0"', b'0.1.0')
+        version = release.VERSION.encode("ascii")
+        altered = files["SKILL.md"].replace(b'"' + version + b'"', version)
         with self.assertRaisesRegex(ValueError, "front matter"):
             release.check_contents({**files, "SKILL.md": altered})
         with self.assertRaisesRegex(ValueError, "missing local reference"):
