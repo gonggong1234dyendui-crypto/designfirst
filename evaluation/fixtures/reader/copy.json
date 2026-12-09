@@ -1,9 +1,19 @@
 {
-  "headline": "渡口停航之后：沿着旧潮线找回夜间水位记录 TIDELOG2046NORTHCHANNEL",
-  "byline": "林澄，北汊观察站", "date": "2046-09-18",
+  "headline": "After the ferry stopped running: retracing the old tide line to recover the nighttime water-level record TIDELOG2046NORTHCHANNEL",
+  "byline": "Lin Cheng, North Channel Observation Station",
+  "date": "2046-09-18",
   "sections": [
-    ["离岸", "十七点，摆渡绳松了下来。木板还热，河岸已经凉了。我们带着两张潮线草图出发，只在能看见旧刻痕的地方停下。"],
-    ["过浅滩", "第一枚刻痕藏在芦叶背后。同行的人读数，我把位置记在纸上。第二枚已经没入水里，我们留下空格，等明天再来看。"],
-    ["回程", "渡口的灯亮起时，末次潮尺读数为 1.72 米。折起纸前，我又看了一眼那处空格。明日的脚印将从这里开始。"]
+    [
+      "Leaving the bank",
+      "At five in the afternoon the ferry rope fell slack. The boards were still warm, though the riverbank had cooled. We set off with two sketches of the tide line and stopped only where we could see the old notches."
+    ],
+    [
+      "Crossing the shoal",
+      "The first notch was hidden behind a reed leaf. My companion took the reading while I marked the position on paper. The second was already underwater. We left a blank and would come back tomorrow."
+    ],
+    [
+      "Return trip",
+      "When the ferry lights came on, the final tide gauge reading was 1.72 metres. Before folding up the paper, I glanced once more at the blank. Tomorrow’s tracks would begin here."
+    ]
   ]
 }

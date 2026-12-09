@@ -1,8 +1,14 @@
 {
-  "title": "渡口夜读",
-  "brief": "为自然观察站制作一篇可以离线阅读的田野札记。正文、署名、日期和三个章节必须来自 copy.json。读者需要从文章目录跳转并继续阅读。",
-  "assets": ["copy.json"],
-  "endpoint": "从文章开头选择“回程”，读出末段中记录的潮尺高度，然后返回开头。",
-  "states": {"desktop": "打开文章开头，使用原始长标题。", "mobile": "通过目录到达“回程”，保留跳转后的状态。", "reflow": "在 320 像素宽度阅读长标题和正文。"},
-  "boundary": "长标题含一段连续记录号。窄屏不得丢失正文或遮挡跳转位置。"
+  "title": "Evening reading at the ferry",
+  "brief": "Build an offline field-note article for a nature observation station. The body, byline, date and three sections must come from copy.json. Readers need to jump from the table of contents and continue reading.",
+  "assets": [
+    "copy.json"
+  ],
+  "endpoint": "Start at the top of the article, select “Return trip”, read out the tide gauge height in the last paragraph, then return to the top.",
+  "states": {
+    "desktop": "Open the article at the top using the original long headline.",
+    "mobile": "Jump to “Return trip” from the contents and retain the resulting position.",
+    "reflow": "Read the long headline and body at a width of 320 pixels."
+  },
+  "boundary": "The long headline includes an unbroken record ID. Narrow screens must preserve the body text and keep the jump destination visible."
 }
