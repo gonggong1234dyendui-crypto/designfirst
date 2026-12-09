@@ -1,8 +1,14 @@
 {
-  "title": "修复桌交接",
-  "brief": "制作本地交接工具。按 jobs.json 展示三件待修物品。操作者选择一件，填写交接备注，确认后在本次会话内看到新状态。允许返回列表核对。",
-  "assets": ["jobs.json"],
-  "endpoint": "选择携带盒，留空提交一次，输入“铰链已包好”后再提交，返回列表，核对交接状态和备注。",
-  "states": {"desktop": "显示待修清单和首次选择的物品。", "mobile": "保留携带盒的空备注提交错误。", "reflow": "在 320 像素宽度显示交接完成后的清单。"},
-  "boundary": "备注前后空格不构成有效输入。键盘可完成并从错误中恢复。"
+  "title": "Repair desk handoff",
+  "brief": "Build a local handoff tool. Show the three items awaiting repair from jobs.json. The person at the desk selects one item, enters a handoff note, confirms, and sees the new status within the current session. Allow a return to the list to check it.",
+  "assets": [
+    "jobs.json"
+  ],
+  "endpoint": "Select the carrying case and submit once with the note empty. Enter “Hinges wrapped” and submit again. Return to the list and check the handoff status and note.",
+  "states": {
+    "desktop": "Show the repair queue and the item initially selected.",
+    "mobile": "Keep the error from submitting the carrying case with an empty note visible.",
+    "reflow": "Show the list after the handoff is complete at a width of 320 pixels."
+  },
+  "boundary": "Leading or trailing whitespace does not make an otherwise empty note valid. Users can complete the task and recover from the error with the keyboard."
 }
